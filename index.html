@@ -317,7 +317,7 @@ function hero(){return `<section class="hero"><div class="wrap">
 </div></section>`}
 function cards(c=''){return `<div class="grid ${c}">${ACT.map(a=>`<a class="acard${a.t===0?' wide':''}" href="#activity-${a.id}" aria-label="${esc(a.n)}"><div class="art" role="img" aria-label="${esc(a.n)}" style="background-image:url(img/p/t-${a.id}.png)"></div><div class="body"><p>${esc(a.s)}</p>${tk(a.t)}</div></a>`).join('')}</div>`}
 function home(){return hero()+`<section class="sec"><div class="wrap"><h2>Booth Activities</h2><div class="meta"><b>25 – 27 DEC 2026</b><b>MCC Hall · The Mall Lifestore Bangkapi</b></div>${cards()}</div></section>`}
-function activities(){return `<section class="sec"><div class="wrap"><h2>Booth ทั้งหมด</h2><p class="lead">เลือก Booth เพื่อดูรายละเอียดและตารางเมมเบอร์</p>${cards('g2')}</div></section>`}
+function activities(){return `<section class="sec"><div class="wrap"><h2>Booth Activities</h2><p class="lead">เลือก Booth เพื่อดูรายละเอียดและตารางเมมเบอร์</p>${cards('g2')}</div></section>`}
 
 function mcard(m){return `<a class="mcard" href="#member-${m.id}"><span class="mph"><img src="${ph(m)}" alt="" loading="lazy"><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span></span><b>${esc(m.name)}</b></a>`}
 const STK={'hachi-cha':'st-matcha.svg','merchandise':'st-gifts.svg'};
@@ -400,7 +400,7 @@ function bindSearch(fi='sf',qi='q',si='sug'){
 function pageTitle(h){const S='Santy Factory';
  if(h==='home')return 'BNK48 CGM48 - Santy Factory';
  if(h==='members')return 'Member | '+S;
- if(h==='activities')return 'Booth ทั้งหมด | '+S;
+ if(h==='activities')return 'Booth Activities | '+S;
  if(h==='rules')return 'กฎระเบียบ | '+S;
  if(h==='schedule')return 'ตารางงาน | '+S;
  if(h==='search')return 'ผลการค้นหา | '+S;
