@@ -79,6 +79,7 @@ li.dd:hover .sub,li.dd:focus-within .sub,li.dd.open .sub{display:flex}
   <nav id="nav">
    <ul>
     <li><a href="#home" data-r="home">หน้าแรก</a></li>
+    <li><a href="#schedule" data-r="schedule">ตารางงาน</a></li>
     <li><a href="#members" data-r="members">Member</a></li>
     <li class="dd" id="dd"><button class="top" id="ddbtn" aria-expanded="false" data-r="activity">Booth <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
      <div class="sub" id="sub"></div></li>
@@ -174,6 +175,11 @@ main.pt{padding-top:20px}
 @media(max-width:600px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mcard{padding:10px 2px}.mcard img{width:84px;height:84px}.mcard b{font-size:14px}}
 .gtag{font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;color:#fff;background:#c9407f}
 .gtag.c{background:#1d7a6f}
+.esch{margin-bottom:28px}.esch .dh{margin-bottom:10px}
+.eth{text-align:center;margin:0 0 6px;font-weight:700;color:var(--ink)}.eth span{display:inline-block;margin-right:8px;padding:1px 10px;border-radius:999px;background:var(--gold);color:#5a3a00;font-size:12px;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.ev{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 6px;border-bottom:2px dashed var(--dash)}.ev:last-child{border-bottom:0}
+.evt{font-weight:700;color:var(--rt);white-space:nowrap}.evn{font-weight:700}.evn small{font-weight:400;opacity:.8}.evn a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor,transparent 55%)}.evn a:hover{color:var(--rt)}
+@media(max-width:480px){.ev{grid-template-columns:minmax(0,1fr);gap:2px}}
 .prof .dl{display:inline-flex;align-items:center;gap:5px;font-weight:500;font-size:12px;color:light-dark(var(--cink),#fff);text-decoration:none;margin-top:2px}.prof .dl .dls{font-weight:400;font-size:12px;color:inherit;opacity:.75}.prof .dl:hover{text-decoration:underline;text-underline-offset:4px}
 .row,.row:hover{transform:none!important;transition:none!important}
 .row .an{background:none;border:0;padding:0;cursor:pointer;text-align:left;transition:color .15s}
@@ -359,6 +365,15 @@ function activity(id){
  <select id="fm" aria-label="ชื่อ Member"><option value="all">Member ทั้งหมด</option>${names.map(m=>`<option value="${m.name}">${esc(m.name)}</option>`).join('')}</select></div>
  ${days||'<div class="empty">ไม่มีรายชื่อตามตัวกรองนี้</div>'}</div></section>`}
 
+function schedule(){const D=[
+ ['fri','FRI 25 DEC 26','Santa/Santy (Red-Green-White)','Christmas Stage'],
+ ['sat','SAT 26 DEC 26','Christmas Props','Main Stage Event'],
+ ['sun','SUN 27 DEC 26','Golden Celebration','Shock Me Girls Screening']];
+ const row=(t,e,href)=>`<div class="ev"><span class="evt">${t}</span><span class="evn">${href?`<a href="${href}">${e}</a>`:e}</span></div>`;
+ return `<section class="sec"><div class="wrap"><h2 style="margin-bottom:20px">Event Schedule</h2>
+ ${D.map(([c,d,th,st])=>`<div class="day ${c} esch"><div class="dh">${d}</div><p class="eth"><span>Theme</span>${th}</p>
+ ${row('10:30 – 18:30','Booth Activities','#activities')}${row('19:00 – 19:45',st)}${row('20:00 – 21:00','Christmas Parade <small>(All Member Attend)</small>')}</div>`).join('')}
+ <p class="pnote" style="text-align:center;margin-top:22px">* ตารางเวลาอาจมีการเปลี่ยนแปลงตามความเหมาะสม</p></div></section>`}
 function rules(){const R=[['bag','อนุญาตให้นำสัมภาระเข้างานเพียงท่านละ 1 ชิ้น โดยต้องมีขนาด กว้าง+ยาว+สูง ไม่เกิน 90 ซม. และในงานไม่มีจุดรับฝากสัมภาระ'],['phone camera','ไม่อนุญาตให้นำกล้องถ่ายภาพทุกชนิด ยกเว้นโทรศัพท์มือถือ และอุปกรณ์เสริมในการถ่ายภาพทุกชนิดเข้ามาภายในงาน (อนุญาตเฉพาะช่วง Christmas Stage ในวันที่ 25 DEC 26 เท่านั้น)'],['sharp','ห้ามนำของมีคม ไฟแช็ค บุหรี่ไฟฟ้า มีดพับ ใบมีดต่าง ๆ หรือวัตถุอันตรายทุกชนิดเข้าภายในงาน'],['drink','อนุญาตให้นำเครื่องดื่มที่เป็นขวดพลาสติกและมีฝาปิด เครื่องดื่มและอาหารจาก Hachi Cha เข้างานได้เท่านั้น ไม่สามารถนำที่เป็นกล่อง ขวดแก้ว แก้วหรือขวดเก็บอุณหภูมิทุกชนิด หรือกระป๋องเข้างานได้'],['sign','ห้ามนำป้ายไฟ หรือป้ายต่าง ๆ ที่มีขนาดเกิน A4 เข้าภายในงาน เนื่องจากจะเป็นการบดบังทัศนวิสัยของคนรอบข้าง'],['','ห้ามนำแท่งไฟที่มีขนาดความยาวด้ามถึงปลายเกิน 30 ซม. เข้าภายในงาน'],['','หากท่านไม่ปฏิบัติตามกฎต่าง ๆ เจ้าหน้าที่อาจเชิญท่านออกจากงาน โดยจะไม่มีการชดเชยคืนค่าบัตรให้'],['','Digital Event Ticket สามารถใช้ได้เฉพาะในงานนี้เท่านั้น เนื่องจากระยะเวลากิจกรรมมีจำกัด กรุณาบริหารการใช้บัตรกิจกรรมด้วยตัวท่านเอง'],['','การตัดสินของทีมงานถือเป็นที่สิ้นสุด'],['','บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลง แก้ไขรายละเอียดกิจกรรมต่าง ๆ โดยไม่ต้องแจ้งให้ทราบล่วงหน้า']];
  const AL={bag:'สัมภาระไม่เกิน 90 ซม.',phone:'ถ่ายภาพด้วยโทรศัพท์มือถือได้',camera:'ห้ามกล้องและอุปกรณ์เสริม',sharp:'ห้ามของมีคม',drink:'ขวดพลาสติกมีฝาปิดได้ ห้ามอาหารและแก้วจากภายนอก',sign:'ห้ามป้ายเกิน A4'};
  return `<section class="sec"><div class="wrap"><h2 style="margin-bottom:20px">กฎระเบียบ</h2>
@@ -387,6 +402,7 @@ function pageTitle(h){const S='Santy Factory';
  if(h==='members')return 'Member | '+S;
  if(h==='activities')return 'กิจกรรมทั้งหมด | '+S;
  if(h==='rules')return 'กฎระเบียบ | '+S;
+ if(h==='schedule')return 'ตารางงาน | '+S;
  if(h==='search')return 'ผลการค้นหา | '+S;
  if(h.startsWith('member-')){const m=M.find(x=>x.id===h.slice(7));if(m)return m.name+' – ตารางกิจกรรม | '+S}
  if(h.startsWith('activity-')){const a=A[h.slice(9)];if(a)return a.n+' | '+S}
@@ -407,6 +423,7 @@ function render(){
  else if(h==='members')html=members();
  else if(h==='activities')html=activities(),key='activity';
  else if(h==='rules')html=rules();
+ else if(h==='schedule')html=schedule();
  else if(h==='search')html=search(),key='home';
  else if(h.startsWith('member-'))html=member(h.slice(7)),key='members';
  else if(h.startsWith('activity-'))html=activity(h.slice(9)),key='activity';
