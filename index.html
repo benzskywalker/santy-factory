@@ -317,7 +317,7 @@ function hero(){return `<section class="hero"><div class="wrap">
 </div></section>`}
 function cards(c=''){return `<div class="grid ${c}">${ACT.map(a=>`<a class="acard${a.t===0?' wide':''}" href="#activity-${a.id}" aria-label="${esc(a.n)}"><div class="art" role="img" aria-label="${esc(a.n)}" style="background-image:url(img/p/t-${a.id}.png)"></div><div class="body"><p>${esc(a.s)}</p>${tk(a.t)}</div></a>`).join('')}</div>`}
 function home(){return hero()+`<section class="sec"><div class="wrap"><h2>Booth Activities</h2><div class="meta"><b>25 – 27 DEC 2026</b><b>MCC Hall · The Mall Lifestore Bangkapi</b></div>${cards()}</div></section>`}
-function activities(){return `<section class="sec"><div class="wrap"><h2>กิจกรรมทั้งหมด</h2><p class="lead">เลือกกิจกรรมเพื่อดูรายละเอียดและตารางเมมเบอร์</p>${cards('g2')}</div></section>`}
+function activities(){return `<section class="sec"><div class="wrap"><h2>Booth ทั้งหมด</h2><p class="lead">เลือก Booth เพื่อดูรายละเอียดและตารางเมมเบอร์</p>${cards('g2')}</div></section>`}
 
 function mcard(m){return `<a class="mcard" href="#member-${m.id}"><span class="mph"><img src="${ph(m)}" alt="" loading="lazy"><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span></span><b>${esc(m.name)}</b></a>`}
 const STK={'hachi-cha':'st-matcha.svg','merchandise':'st-gifts.svg'};
@@ -358,7 +358,7 @@ function activity(id){
  const show=n=>{const m=M.find(x=>x.name===n);return m&&(flt.g==='all'||m.group===flt.g)&&(flt.m==='all'||n===flt.m)};
  let cnt=0;
  const days=DAYS.map(([d,l])=>{const rs=rows.filter(s=>s.d===d).sort((x,y)=>x.r-y.r).map(s=>{const ms=s.m.filter(show).sort();cnt+=ms.length;return ms.length?`<div class="rc"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div>${ms.map(n=>{const m=M.find(x=>x.name===n);return `<a class="chip ${flt.m===n?'hit':''}" href="#member-${m.id}"><img src="${ph(m)}" alt="" loading="lazy">${esc(n)}</a>`}).join('')}</div>`:''}).join('');return rs?`<div class="day ${d}"><div class="dh">${l}</div><div class="rounds">${rs}</div></div>`:''}).join('');
- return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#activities">กิจกรรม</a> › ${esc(a.n)}</div><h2>${esc(a.n)}</h2><p class="lead">${esc(a.s)}</p>
+ return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#activities">Booth</a> › ${esc(a.n)}</div><h2>${esc(a.n)}</h2><p class="lead">${esc(a.s)}</p>
  <div class="info${a.rw.length?'':' one'}"><div class="panel"><div class="howhd"><h3>${a.t?'วิธีร่วมกิจกรรม':'รายละเอียดกิจกรรม'}</h3>${tk(a.t)}</div><ul>${a.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>${a.note?`<div class="note">${esc(a.note)}</div>`:''}</div>
  ${a.rw.length?`<div class="panel"><h3>สิ่งที่จะได้รับ</h3><dl class="rw">${a.rw.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${a.t&&a.id!=='snap-and-smile'?'<p class="pnote">* Photo ที่ได้รับ คละ 1 ใบ จาก 58 แบบ</p>':''}</div>`:''}</div>
  <div class="filters"><select id="fg" aria-label="วง"><option value="all">BNK48 &amp; CGM48</option><option value="BNK48">BNK48</option><option value="CGM48">CGM48</option></select>
@@ -400,7 +400,7 @@ function bindSearch(fi='sf',qi='q',si='sug'){
 function pageTitle(h){const S='Santy Factory';
  if(h==='home')return 'BNK48 CGM48 - Santy Factory';
  if(h==='members')return 'Member | '+S;
- if(h==='activities')return 'กิจกรรมทั้งหมด | '+S;
+ if(h==='activities')return 'Booth ทั้งหมด | '+S;
  if(h==='rules')return 'กฎระเบียบ | '+S;
  if(h==='schedule')return 'ตารางงาน | '+S;
  if(h==='search')return 'ผลการค้นหา | '+S;
