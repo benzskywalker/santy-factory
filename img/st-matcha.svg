@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<g stroke-linejoin="round" stroke-linecap="round">
+<g fill="#fff" stroke="#fff" stroke-width="14">
+<path d="M30 50h60l-6 58H36z"/>
+<ellipse cx="38" cy="28" rx="8" ry="20" transform="rotate(-18 38 28)"/>
+<ellipse cx="82" cy="28" rx="8" ry="20" transform="rotate(18 82 28)"/>
+<path d="M46 46c2-16 10-28 22-30 8-1 14 6 12 12-5-3-9-1-11 3l-3 15z"/>
+<circle cx="84" cy="24" r="6"/>
+</g>
+<!-- ears -->
+<ellipse cx="38" cy="28" rx="8" ry="20" transform="rotate(-18 38 28)" fill="#fff" stroke="#3b1d0f" stroke-width="2.5"/>
+<ellipse cx="38" cy="30" rx="3.6" ry="13" transform="rotate(-18 38 30)" fill="#f7b6c2"/>
+<ellipse cx="82" cy="28" rx="8" ry="20" transform="rotate(18 82 28)" fill="#fff" stroke="#3b1d0f" stroke-width="2.5"/>
+<ellipse cx="82" cy="30" rx="3.6" ry="13" transform="rotate(18 82 30)" fill="#f7b6c2"/>
+<!-- santa hat -->
+<path d="M44 46c2-16 10-28 22-30 8-1 14 6 12 12-5-3-9-1-11 3l-3 15z" fill="#d42a38" stroke="#8f1420" stroke-width="2.5"/>
+<circle cx="80" cy="26" r="5.5" fill="#fff" stroke="#3b1d0f" stroke-width="2"/>
+<rect x="40" y="40" width="34" height="9" rx="4.5" fill="#fff" stroke="#3b1d0f" stroke-width="2"/>
+<!-- cup -->
+<path d="M30 52h60l-6 56H36z" fill="#eaf7e4" stroke="#3d7a3a" stroke-width="3"/>
+<path d="M33 64h54l-4 44H37z" fill="#7cbf5a"/>
+<rect x="27" y="48" width="66" height="9" rx="4.5" fill="#fff" stroke="#3d7a3a" stroke-width="2.5"/>
+<!-- face -->
+<circle cx="49" cy="80" r="3.4" fill="#3b1d0f"/><circle cx="71" cy="80" r="3.4" fill="#3b1d0f"/>
+<path d="M60 84l-2.5 2.5h5z" fill="#f28a9a"/>
+<path d="M60 87q-3 4-6 2M60 87q3 4 6 2" fill="none" stroke="#3b1d0f" stroke-width="2.2"/>
+<circle cx="43" cy="88" r="3.6" fill="#f7a1b0"/><circle cx="77" cy="88" r="3.6" fill="#f7a1b0"/>
+</g>
+</svg>
