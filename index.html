@@ -328,7 +328,7 @@ function member(id){
  const tix=mine.reduce((t,s)=>t+(typeof A[s.a].t==='number'?A[s.a].t:0),0);
  const days=DAYS.map(([d,l])=>{const r=mine.filter(s=>s.d===d).sort((a,b)=>a.r-b.r);return r.length?`<div class="day ${d}"><div class="dh">${l}</div>${r.map(s=>`<div class="row"><div class="rmain"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div><button type="button" class="an" data-lb="${s.a}" aria-haspopup="dialog">${esc(A[s.a].n)}</button></div>${A[s.a].t?tk(A[s.a].t):STK[s.a]?`<img class="stk" src="img/${STK[s.a]}" alt="">`:''}</div>`).join('')}</div>`:''}).join('');
  return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#members">Member</a> › ${esc(m.name)}</div>
- <div class="prof"><div class="ph"><img src="${ph(m)}" alt="${esc(m.name)}"></div><div><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span><div class="nm">${esc(pretty(m.name))}</div><a class="dl" href="img/w/${m.id}.jpg" download="${m.name}.jpg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>โหลดภาพตารางกิจกรรม</a>
+ <div class="prof"><div class="ph"><img src="${ph(m)}" alt="${esc(m.name)}"></div><div><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span><div class="nm">${esc(pretty(m.name))}</div><a class="dl" href="img/w/${m.id}.jpg" download="${m.name}.jpg" data-share="${m.name}.jpg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>โหลดภาพตารางกิจกรรม</a>
  </div></div>
  ${days||'<div class="empty">ยังไม่มีรอบกิจกรรม</div>'}</div></section>`}
 
@@ -391,6 +391,15 @@ function pageTitle(h){const S='Santy Factory';
  if(h.startsWith('member-')){const m=M.find(x=>x.id===h.slice(7));if(m)return m.name+' – ตารางกิจกรรม | '+S}
  if(h.startsWith('activity-')){const a=A[h.slice(9)];if(a)return a.n+' | '+S}
  return 'ไม่พบหน้านี้ | '+S}
+// iOS/Android: share sheet gives "Save Image" (to Photos). Prefetch so share() runs inside the tap.
+const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let SHARE=null;
+function prepShare(){SHARE=null;const a=document.querySelector('[data-share]');if(!a||!MOBILE||!navigator.canShare)return;
+ const href=a.getAttribute('href'),fn=a.dataset.share;
+ fetch(href).then(r=>r.blob()).then(b=>{const f=new File([b],fn,{type:'image/jpeg'});if(navigator.canShare({files:[f]}))SHARE={href,f}}).catch(()=>{})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-share]');if(!a)return;
+ if(SHARE&&SHARE.href===a.getAttribute('href')){e.preventDefault();navigator.share({files:[SHARE.f]}).catch(()=>{});return}
+ if(MOBILE){e.preventDefault();window.open(a.getAttribute('href'),'_blank')}});
 function render(){
  const h=location.hash.slice(1)||'home';let html,key=h;
  document.getElementById('qbtn').hidden=h==='home'||h==='search';
@@ -408,6 +417,7 @@ function render(){
  document.querySelectorAll('nav [data-r]').forEach(el=>el.classList.toggle('on',el.dataset.r===key||(el.dataset.r==='activity'&&key==='activity')||el.dataset.r===h));
  nav.classList.remove('open');burger.setAttribute('aria-expanded','false');qs.classList.remove('open');qbtn.setAttribute('aria-expanded','false');document.getElementById('qq').value='';
  bindSearch();
+ prepShare();
  const dot=app.querySelector('.dots');if(dot){const fit=()=>{const b=dot.parentElement,r=dot.firstElementChild;const w=Math.max(0,b.clientWidth-18),h=Math.max(0,b.clientHeight-18);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',Math.min(w,h)/2)};fit();if(window.dotRO)dotRO.disconnect();window.dotRO=new ResizeObserver(fit);dotRO.observe(dot.parentElement)}
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{memTab=b.dataset.tab;try{localStorage.setItem('sf-tab',memTab)}catch(e){}render()});
  const fg=document.getElementById('fg'),fm=document.getElementById('fm');
