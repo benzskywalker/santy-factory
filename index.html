@@ -200,7 +200,7 @@ main.pt{padding-top:20px}
 
 <style>
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:8px 0 4px}
-.prof .ph{position:relative;width:160px;margin:15px}
+.prof .ph{position:relative;width:160px;margin:15px 15px 30px}.prof .ph .gtag{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);white-space:nowrap;border:2px solid #fff;line-height:1.4;z-index:2}
 .prof .ph img{display:block;width:160px;height:160px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 6px var(--red),0 0 0 12px #fff,0 0 0 15px var(--pine)}
 .prof .nm{font:700 52px/1 "Dancing Script",cursive;color:var(--rt);margin:6px 0 10px}
 .stats{display:flex;flex-wrap:wrap;gap:10px}
@@ -328,7 +328,7 @@ function member(id){
  const tix=mine.reduce((t,s)=>t+(typeof A[s.a].t==='number'?A[s.a].t:0),0);
  const days=DAYS.map(([d,l])=>{const r=mine.filter(s=>s.d===d).sort((a,b)=>a.r-b.r);return r.length?`<div class="day ${d}"><div class="dh">${l}</div>${r.map(s=>`<div class="row"><div class="rmain"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div><button type="button" class="an" data-lb="${s.a}" aria-haspopup="dialog">${esc(A[s.a].n)}</button></div>${A[s.a].t?tk(A[s.a].t):STK[s.a]?`<img class="stk" src="img/${STK[s.a]}" alt="">`:''}</div>`).join('')}</div>`:''}).join('');
  return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#members">Member</a> › ${esc(m.name)}</div>
- <div class="prof"><div class="ph"><img src="${ph(m)}" alt="${esc(m.name)}"></div><div><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span><div class="nm">${esc(pretty(m.name))}</div><a class="dl" href="img/w/${m.id}.jpg" download="${m.name}.jpg" data-share="${m.name}.jpg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>โหลดภาพตารางกิจกรรม</a>
+ <div class="prof"><div class="ph"><img src="${ph(m)}" alt="${esc(m.name)}"><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span></div><div><div class="nm">${esc(pretty(m.name))}</div><a class="dl" href="img/w/${m.id}.jpg" download="${m.name}.jpg" data-share="${m.name}.jpg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>โหลดภาพตารางกิจกรรม</a>
  </div></div>
  ${days||'<div class="empty">ยังไม่มีรอบกิจกรรม</div>'}</div></section>`}
 
