@@ -382,6 +382,15 @@ function bindSearch(fi='sf',qi='q',si='sug'){
   if(ex) location.hash='member-'+ex.id; else {if(location.hash==='#search')render();else location.hash='search'}});
 }
 
+function pageTitle(h){const S='Santy Factory';
+ if(h==='home')return S+' – BNK48 & CGM48 Christmas 2026';
+ if(h==='members')return 'Member | '+S;
+ if(h==='activities')return 'กิจกรรมทั้งหมด | '+S;
+ if(h==='rules')return 'กฎระเบียบ | '+S;
+ if(h==='search')return 'ผลการค้นหา | '+S;
+ if(h.startsWith('member-')){const m=M.find(x=>x.id===h.slice(7));if(m)return m.name+' – ตารางกิจกรรม | '+S}
+ if(h.startsWith('activity-')){const a=A[h.slice(9)];if(a)return a.n+' | '+S}
+ return 'ไม่พบหน้านี้ | '+S}
 function render(){
  const h=location.hash.slice(1)||'home';let html,key=h;
  document.getElementById('qbtn').hidden=h==='home'||h==='search';
@@ -394,6 +403,7 @@ function render(){
  else if(h.startsWith('activity-'))html=activity(h.slice(9)),key='activity';
  else html=notfound();
  app.innerHTML=html;
+ document.title=pageTitle(h);
  app.classList.toggle('pt',h!=='home');
  document.querySelectorAll('nav [data-r]').forEach(el=>el.classList.toggle('on',el.dataset.r===key||(el.dataset.r==='activity'&&key==='activity')||el.dataset.r===h));
  nav.classList.remove('open');burger.setAttribute('aria-expanded','false');qs.classList.remove('open');qbtn.setAttribute('aria-expanded','false');document.getElementById('qq').value='';
