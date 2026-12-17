@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 170">
+<g stroke-linejoin="round" stroke-linecap="round">
+<!-- sticker outline -->
+<g fill="#fff" stroke="#fff" stroke-width="14">
+<ellipse cx="44" cy="34" rx="10" ry="26" transform="rotate(-12 44 34)"/>
+<path d="M66 40c4-20 18-30 26-26 6 4-2 18-14 30z"/>
+<circle cx="56" cy="70" r="26"/>
+<path d="M30 96h52l6 50H24z"/>
+<ellipse cx="40" cy="150" rx="14" ry="8"/><ellipse cx="72" cy="150" rx="14" ry="8"/>
+<circle cx="112" cy="30" r="20"/><circle cx="92" cy="58" r="6"/>
+</g>
+<!-- thought bubbles -->
+<circle cx="86" cy="66" r="3.5" fill="#fff" stroke="#c9d7e6" stroke-width="2"/>
+<circle cx="93" cy="56" r="5" fill="#fff" stroke="#c9d7e6" stroke-width="2"/>
+<circle cx="112" cy="30" r="17" fill="#fff" stroke="#c9d7e6" stroke-width="2"/>
+<text x="112" y="38" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="22" fill="#d42a38">?</text>
+<!-- ears -->
+<ellipse cx="44" cy="34" rx="10" ry="26" transform="rotate(-12 44 34)" fill="#fff" stroke="#3b1d0f" stroke-width="2.5"/>
+<ellipse cx="44" cy="36" rx="4.5" ry="17" transform="rotate(-12 44 36)" fill="#f7b6c2"/>
+<path d="M66 44c4-18 16-28 25-25 5 3-2 16-14 28z" fill="#fff" stroke="#3b1d0f" stroke-width="2.5"/>
+<path d="M70 42c4-12 11-18 16-17" fill="none" stroke="#f7b6c2" stroke-width="5"/>
+<!-- body: santa suit -->
+<path d="M32 96h48l5 48H27z" fill="#d42a38" stroke="#8f1420" stroke-width="2.5"/>
+<rect x="28" y="116" width="56" height="8" fill="#3b1d0f"/>
+<rect x="50" y="115" width="12" height="10" rx="2" fill="#f5c242" stroke="#3b1d0f" stroke-width="1.5"/>
+<path d="M27 140h58" stroke="#fff" stroke-width="7"/>
+<path d="M56 98v16" stroke="#fff" stroke-width="5"/>
+<!-- feet -->
+<ellipse cx="40" cy="150" rx="12" ry="6.5" fill="#3b1d0f"/><ellipse cx="72" cy="150" rx="12" ry="6.5" fill="#3b1d0f"/>
+<!-- left arm down -->
+<path d="M32 102c-8 8-10 18-6 24" fill="none" stroke="#d42a38" stroke-width="10"/>
+<circle cx="27" cy="127" r="6" fill="#fff" stroke="#3b1d0f" stroke-width="2"/>
+<!-- head -->
+<circle cx="56" cy="70" r="26" fill="#fff" stroke="#3b1d0f" stroke-width="2.5"/>
+<!-- santa hat -->
+<path d="M32 60c2-18 16-28 32-26 10 2 16 10 14 18-6-4-12-3-16 2z" fill="#d42a38" stroke="#8f1420" stroke-width="2.5"/>
+<rect x="30" y="54" width="50" height="10" rx="5" fill="#fff" stroke="#3b1d0f" stroke-width="2" transform="rotate(-6 55 59)"/>
+<circle cx="80" cy="52" r="6" fill="#fff" stroke="#3b1d0f" stroke-width="2"/>
+<!-- face: looking up thinking -->
+<path d="M44 74q3-4 6 0" fill="none" stroke="#3b1d0f" stroke-width="2.6"/>
+<circle cx="64" cy="72" r="3.4" fill="#3b1d0f"/><circle cx="65" cy="71" r="1.1" fill="#fff"/>
+<path d="M55 81l-2.5 2.5h5z" fill="#f28a9a"/>
+<path d="M53 87q3 2 6 0" fill="none" stroke="#3b1d0f" stroke-width="2.2"/>
+<circle cx="42" cy="82" r="4" fill="#f7a1b0"/><circle cx="70" cy="81" r="4" fill="#f7a1b0"/>
+<!-- right arm to chin -->
+<path d="M80 102c8 2 8-10 0-14" fill="none" stroke="#d42a38" stroke-width="10"/>
+<circle cx="70" cy="91" r="6.5" fill="#fff" stroke="#3b1d0f" stroke-width="2"/>
+</g>
+</svg>
