@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+<g transform="rotate(-12 60 45)" stroke-linejoin="round">
+<path d="M14 22h92v14a9 9 0 0 0 0 18v14H14V54a9 9 0 0 0 0-18z" fill="#fff" stroke="#fff" stroke-width="14"/>
+<path d="M14 22h92v14a9 9 0 0 0 0 18v14H14V54a9 9 0 0 0 0-18z" fill="#e23a48" stroke="#8f1420" stroke-width="2.5"/>
+<path d="M14 22h28v46H14V54a9 9 0 0 0 0-18z" fill="#ffc94a" stroke="#8f1420" stroke-width="2.5"/>
+<path d="M42 24v42" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>
+<path d="M28 36.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" fill="#c41e2e"/>
+<text x="75" y="50.5" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing=".5">TICKET</text>
+</g>
+</svg>
