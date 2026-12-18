@@ -185,6 +185,18 @@ li.dd:hover .sub,li.dd:focus-within .sub,li.dd.open .sub{display:flex}
 .chadd{flex:none;margin-left:auto;display:inline-flex;border:0;background:none;padding:2px;cursor:pointer;color:var(--rt);border-radius:50%}
 .chadd svg{width:24px;height:24px}.chadd:hover{filter:brightness(1.15)}.chip:hover{background:none}.chip.hit{color:var(--cink)}
 .chadd{color:#fff!important}.chadd:hover{color:#ffe27a!important;filter:none}.chip:hover:not(.hit){background:none!important;color:inherit!important;--rt:inherit}
+.adh{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;font-family:inherit}
+.adh .pdar{width:22px;height:22px;flex:none;transform:rotate(180deg);transition:transform .2s}.day.shut .adh .pdar{transform:none}.rounds[hidden]{display:none!important}
+.dnl{display:inline-flex;align-items:center;gap:5px;margin-top:6px;border:0;background:none;padding:0;color:#ffe27a;font-family:inherit;font-weight:500;font-size:12px;cursor:pointer}.dnl svg{width:15px;height:15px}.dnl:hover{text-decoration:underline;text-underline-offset:3px}
+.prof .dl+.dnl{display:flex}
+.rcdon{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border:2px dashed #e7b9a8;border-radius:14px;background:#fff3ea;color:#c41e2e;font-family:inherit;text-align:left;cursor:pointer}.rcdon svg{width:30px;height:30px;flex:none}.rcdon b{display:block;font-size:14px}.rcdon small{display:block;font-size:12px;color:#8a7565;margin-top:2px}.rcdon:hover{background:#ffe9da}
+.ftdon{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer;margin-bottom:6px}.ftdon svg{width:16px;height:16px}.ftdon:hover{background:rgba(255,255,255,.24)}
+.ddlg{width:min(400px,calc(100vw - 24px))}
+.ddin{padding:22px 22px 8px;overflow:auto;text-align:center;color:var(--cink)}.ddin h3{margin:0 0 6px;font:700 20px Mali,sans-serif;color:#c41e2e}.ddin p{margin:0 0 14px;font-size:14px;line-height:1.55}
+.ddin img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.ddsave{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:#1d7a50;text-decoration:underline;text-underline-offset:3px}.ddin small{display:block;margin-top:6px;font-size:12px;color:#8a7565}
+.ddlg .pdact{justify-content:center}
+.mtc{flex:none}.dnl .mtc{width:17px;height:17px}.ftdon .mtc{width:18px;height:18px}.rcdst{width:44px;height:44px;flex:none}
 </style>
 <header>
  <div class="lights"></div>
@@ -483,7 +495,7 @@ footer p{margin:2px 0;opacity:.92;font-size:12px}
 <footer>
  <div class="wrap">
   <div><b>Santy Factory · BNK48 &amp; CGM48</b><p>25 – 27 DEC 2026 · MCC Hall – The Mall Lifestore Bangkapi</p></div>
-  <div><p>ข้อมูลจากเพจ bnk48official</p><p>รายละเอียดอาจเปลี่ยนแปลงได้ โปรดติดตามประกาศล่าสุดได้จากทางเพจ</p></div>
+  <div><p><button type="button" class="ftdon" data-donate><svg class="mtc" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 8 0 0 1-18 0z" fill="#e9f5e1" stroke="#3d7a3a" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.2 11h15.6c-.2 1.2-.6 2.3-1.2 3.2H5.4c-.6-.9-1-2-1.2-3.2z" fill="#7cbf5a"/><path d="M12 9.2c-.4-2.8 1.3-5.3 4.6-6.2.6 3.4-1.4 5.7-4.6 6.2z" fill="#5fae45" stroke="#3d7a3a" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 9.2c1-1.8 2.2-3.2 3.6-4.4" fill="none" stroke="#3d7a3a" stroke-width="1"/></svg>สนับสนุนคนทำเว็บ</button></p><p>ข้อมูลจากเพจ bnk48official</p><p>รายละเอียดอาจเปลี่ยนแปลงได้ โปรดติดตามประกาศล่าสุดได้จากทางเพจ</p></div>
  </div>
 </footer>
 
@@ -499,7 +511,7 @@ const ACT=[
  {id:'hachi-cha',n:'HACHI CHA',t:0,s:'บูธเครื่องดื่ม Hachi Cha พบเมมเบอร์ประจำรอบ',how:['เมมเบอร์ประจำบูธ Hachi Cha ตามรอบในตาราง','เมมเบอร์จะทำกิจกรรมเต็ม 1 ชั่วโมง ไม่มีการสลับกลุ่ม'],rw:[]},
  {id:'merchandise',n:'Merchandise',t:0,s:'บูธสินค้าที่ระลึก พบเมมเบอร์ประจำรอบ',how:['เมมเบอร์ประจำบูธ Merchandise ตามรอบในตาราง','เมมเบอร์จะทำกิจกรรมเต็ม 1 ชั่วโมง ไม่มีการสลับกลุ่ม'],rw:[]}
 ];
-const DAYS=[['fri','FRIDAY 25 DECEMBER 2026','ศุกร์ 25'],['sat','SATURDAY 26 DECEMBER 2026','เสาร์ 26'],['sun','SUNDAY 27 DECEMBER 2026','อาทิตย์ 27']];
+const DAYS=[['fri','ศุกร์ที่ 25 ธันวาคม','ศุกร์ 25'],['sat','เสาร์ที่ 26 ธันวาคม','เสาร์ 26'],['sun','อาทิตย์ที่ 27 ธันวาคม','อาทิตย์ 27']];
 const TIMES=['10:30-11:30','11:30-12:30','12:30-13:30','13:30-14:30','14:30-15:30','15:30-16:30','16:30-17:30','17:30-18:30'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=Object.fromEntries(ACT.map(a=>[a.id,a]));
@@ -539,7 +551,7 @@ function member(id){
  const tix=mine.reduce((t,s)=>t+(typeof A[s.a].t==='number'?A[s.a].t:0),0);
  const days=DAYS.map(([d,l])=>{const r=mine.filter(s=>s.d===d).sort((a,b)=>a.r-b.r);return r.length?`<div class="day ${d}"><div class="dh mdh"><span>${l}</span><button type="button" class="mplan" data-mplan="${d}" data-n="${esc(m.name)}" aria-haspopup="dialog">วางแผนติ่ง<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>${r.map(s=>`<div class="row"><div class="rmain"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div><button type="button" class="an" data-lb="${s.a}" aria-haspopup="dialog">${esc(A[s.a].n)}</button></div>${A[s.a].t?tk(A[s.a].t):STK[s.a]?`<img class="stk" src="img/${STK[s.a]}" alt="">`:''}</div>`).join('')}</div>`:''}).join('');
  return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#members">Member</a> › ${esc(m.name)}</div>
- <div class="prof"><div class="ph"><img src="${ph(m)}" alt="${esc(m.name)}"><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span></div><div><div class="nm">${esc(pretty(m.name))}</div><a class="dl" href="img/w/${m.id}.jpg" download="${m.name}.jpg" data-share="${m.name}.jpg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>โหลดภาพตารางกิจกรรม</a>
+ <div class="prof"><div class="ph"><img src="${ph(m)}" alt="${esc(m.name)}"><span class="gtag ${m.group==='CGM48'?'c':''}">${m.group}</span></div><div><div class="nm">${esc(pretty(m.name))}</div><a class="dl" href="img/w/${m.id}.jpg" download="${m.name}.jpg" data-share="${m.name}.jpg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>โหลดภาพตารางกิจกรรม</a><button type="button" class="dnl" data-donate><svg class="mtc" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 8 0 0 1-18 0z" fill="#e9f5e1" stroke="#3d7a3a" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.2 11h15.6c-.2 1.2-.6 2.3-1.2 3.2H5.4c-.6-.9-1-2-1.2-3.2z" fill="#7cbf5a"/><path d="M12 9.2c-.4-2.8 1.3-5.3 4.6-6.2.6 3.4-1.4 5.7-4.6 6.2z" fill="#5fae45" stroke="#3d7a3a" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 9.2c1-1.8 2.2-3.2 3.6-4.4" fill="none" stroke="#3d7a3a" stroke-width="1"/></svg>เลี้ยงชาเขียวคนทำ</button>
  </div></div>
  ${days||'<div class="empty">ยังไม่มีรอบกิจกรรม</div>'}</div></section>`}
 
@@ -554,6 +566,7 @@ function lbHTML(a){return `<button type="button" class="lbx" aria-label="ปิ�
  ${a.rw.length?`<h3>สิ่งที่จะได้รับ</h3><dl class="rw">${a.rw.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${a.t&&a.id!=='snap-and-smile'?'<p class="pnote">* Photo ที่ได้รับ คละ 1 ใบ จาก 58 แบบ</p>':''}`:''}
  <a class="lblink" href="#activity-${a.id}">ดูหน้ากิจกรรมนี้ ›</a>`}
 function openLB(id){const d=document.getElementById('lb');d.innerHTML=lbHTML(A[id]);d.querySelector('.lbx').onclick=()=>d.close();d.querySelector('.lblink').onclick=()=>d.close();d.showModal()}
+const AOPEN={};
 function activity(id){
  const a=A[id]; if(!a) return notfound();
  const rows=SC.filter(s=>s.a===id);
@@ -562,7 +575,7 @@ function activity(id){
  if(flt.m!=='all'&&!names.some(m=>m.name===flt.m)) flt.m='all';
  const show=n=>{const m=M.find(x=>x.name===n);return m&&(flt.g==='all'||m.group===flt.g)&&(flt.m==='all'||n===flt.m)};
  let cnt=0;
- const days=DAYS.map(([d,l])=>{const rs=rows.filter(s=>s.d===d).sort((x,y)=>x.r-y.r).map(s=>{const ms=s.m.filter(show).sort();cnt+=ms.length;return ms.length?`<div class="rc"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div>${ms.map(n=>{const m=M.find(x=>x.name===n);return `<div class="chip ${flt.m===n?'hit':''}"><img src="${ph(m)}" alt="" loading="lazy"><span class="chn">${esc(n)}</span><button type="button" class="chadd" data-one="${d}|${s.r}|${id}|${esc(n)}" aria-label="เพิ่ม Ticket ${esc(n)} ROUND ${s.r}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></div>`}).join('')}</div>`:''}).join('');return rs?`<div class="day ${d}"><div class="dh">${l}</div><div class="rounds">${rs}</div></div>`:''}).join('');
+ const days=DAYS.map(([d,l])=>{const rs=rows.filter(s=>s.d===d).sort((x,y)=>x.r-y.r).map(s=>{const ms=s.m.filter(show).sort();cnt+=ms.length;return ms.length?`<div class="rc"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div>${ms.map(n=>{const m=M.find(x=>x.name===n);return `<div class="chip ${flt.m===n?'hit':''}"><img src="${ph(m)}" alt="" loading="lazy"><span class="chn">${esc(n)}</span><button type="button" class="chadd" data-one="${d}|${s.r}|${id}|${esc(n)}" aria-label="เพิ่ม Ticket ${esc(n)} ROUND ${s.r}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></div>`}).join('')}</div>`:''}).join('');const op=AOPEN[d]!==false;return rs?`<div class="day ${d}${op?'':' shut'}"><button type="button" class="dh adh" data-aday="${d}" aria-expanded="${op}">${l}<svg class="pdar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rounds"${op?'':' hidden'}>${rs}</div></div>`:''}).join('');
  return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#activities">Booth</a> › ${esc(a.n)}</div><h2>${esc(a.n)}</h2><p class="lead">${esc(a.s)}</p>
  <div class="info${a.rw.length?'':' one'}"><div class="panel"><div class="howhd"><h3>${a.t?'วิธีร่วมกิจกรรม':'รายละเอียดกิจกรรม'}</h3>${tk(a.t)}</div><ul>${a.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>${a.note?`<div class="note">${esc(a.note)}</div>`:''}</div>
  ${a.rw.length?`<div class="panel"><h3>สิ่งที่จะได้รับ</h3><dl class="rw">${a.rw.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${a.t&&a.id!=='snap-and-smile'?'<p class="pnote">* Photo ที่ได้รับ คละ 1 ใบ จาก 58 แบบ</p>':''}</div>`:''}</div>
@@ -627,10 +640,11 @@ function openReceipt(){const P=planLoad(),dl=document.getElementById('rdlg');con
  <div class="rccols"><span>รายการ</span><span>Ticket × รอบ</span><span>Ticket</span></div>
  <div class="rcbody">${days||'<p class="rcempty">ยังไม่มีแผน</p>'}</div>
  <div class="rctot"><div><span>จำนวน Ticket ทั้งหมด</span><b>${tot}</b></div><div><span>ราคาต่อ Ticket</span><b>฿${PRICE}</b></div><div><span>ค่า Ticket (${tot} × ${PRICE})</span><b>${baht(tot*PRICE)}</b></div>${totC?`<div><span>ค่าใช้จ่าย HACHI CHA / Merchandise</span><b>${baht(totC)}</b></div>`:''}<div class="grand"><span>ยอดรวม</span><b>${baht(tot*PRICE+totC)}</b></div></div>
- <p class="rcthx"><small>* ราคาประมาณการจากแผนในเครื่องนี้เท่านั้น</small></p></div></div>
+ <p class="rcthx"><small>* ราคาประมาณการจากแผนในเครื่องนี้เท่านั้น</small></p><button type="button" class="rcdon" data-donate><img class="rcdst" src="img/st-matcha.svg" alt="" aria-hidden="true"><span><b>แผนนี้ช่วยได้ไหม?</b><small>สนับสนุนคนทำเว็บ เลี้ยงชาเขียวสักแก้ว (ไม่ใช่ค่าใช้จ่ายในงาน)</small></span></button></div></div>
  <div class="pdact"><button type="button" class="plbtn" id="rcok">ปิด</button></div>`;
  dl.querySelector('#rcok').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};dl.showModal();dl.querySelector('.rcscroll').scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest('[data-rcpt]'))openReceipt()});
+document.addEventListener('click',e=>{const dd=document.getElementById('ddlg');if(!dd)return;if(e.target.id==='ddok'||e.target===dd){dd.close();return}if(!e.target.closest('[data-donate]')||dd.open)return;dd.showModal()});
 function openMember(d,n,only){const P=planLoad(),sel=JSON.parse(JSON.stringify(P[d]||{}));const dl=document.getElementById('pdlg');
  const day=DAYS.find(x=>x[0]===d),m=byName(n);
  const hits=SC.filter(x=>x.d===d&&x.m.includes(n)&&(!only||(x.r===only.r&&x.a===only.a))).sort((a,b)=>a.r-b.r||ACT.findIndex(z=>z.id===a.a)-ACT.findIndex(z=>z.id===b.a));
@@ -668,7 +682,7 @@ function plan(){const P=planLoad();let all=0,allC=0;const anyPlan=Object.values(
   all+=sub;allC+=subC;
   const hasDay=Object.values(sel).some(rHas),op=d in POPEN?POPEN[d]:hasDay;
   const q=PSQ[d]||'';
-  return `<div class="day ${d} pday${op?'':' shut'}"><div class="dh pdhd"><button type="button" class="pdh2" data-pday="${d}" aria-expanded="${op}" aria-controls="pd-${d}"><span class="pdtt"><span class="pdtr">${full.replace(/^(\w{3})\w*DAY/,'$1').replace(/DECEMBER/,'DEC')}<svg class="pdar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${hasDay?`<small class="pdtot"><b>${sub}</b> Ticket · ${baht(sub*PRICE+subC)}</small>`:''}</span></button>
+  return `<div class="day ${d} pday${op?'':' shut'}"><div class="dh pdhd"><button type="button" class="pdh2" data-pday="${d}" aria-expanded="${op}" aria-controls="pd-${d}"><span class="pdtt"><span class="pdtr">${full}<svg class="pdar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${hasDay?`<small class="pdtot"><b>${sub}</b> Ticket · ${baht(sub*PRICE+subC)}</small>`:''}</span></button>
    <button type="button" class="pdsr" data-psr="${d}" aria-label="${d in PSQ?'ปิดการค้นหา':'ค้นหาเมมเบอร์ในวันนี้'}" aria-expanded="${d in PSQ}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">${d in PSQ?'<path d="M6 6l12 12M18 6L6 18"/>':'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'}</svg></button></div>
    ${d in PSQ?`<div class="pdsov"><div class="srch"><form data-psf="${d}" role="search"><input id="psq-${d}" type="search" autocomplete="off" placeholder="ชื่อ Member ภาษาอังกฤษ" aria-label="ค้นหาเมมเบอร์ ${full}" value="${esc(q)}"><button>ค้นหา</button></form><div class="sug" id="psg-${d}"></div></div><p class="psno" id="psr-${d}" role="status"></p></div>`:''}
    <div id="pd-${d}" class="pdbody"${op?'':' hidden'}>${rows}</div>${hasDay?'':`<button type="button" class="plcta" data-pday="${d}"${op?' hidden':''}>เลือกวางแผนติ่งของวันนี้<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>`}</div>`}).join('');
@@ -704,21 +718,22 @@ function openPlan(d,r){const P=planLoad(),v=JSON.parse(JSON.stringify((P[d]||{})
   dl.querySelector('#pdok').onclick=()=>{for(const f in FREE)if(v[f]&&!freeOK(v[f]))delete v[f];const P2=planLoad();P2[d]=P2[d]||{};if(Object.keys(v).length)P2[d][r]=v;else delete P2[d][r];if(!Object.keys(P2[d]).length)delete P2[d];planSave(P2);dl.close();render()}};
  draw();dl.showModal();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)openPlan(b.dataset.plan,+b.dataset.r)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aday]');if(!b)return;const d=b.dataset.aday,dy=b.closest('.day'),op=dy.classList.contains('shut');AOPEN[d]=op;dy.classList.toggle('shut',!op);b.setAttribute('aria-expanded',op);dy.querySelector('.rounds').hidden=!op});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-one]');if(o){const [d,r,a,n]=o.dataset.one.split('|');openMember(d,n,{r:+r,a})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mplan]');if(b)openMember(b.dataset.mplan,b.dataset.n)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-psr]');if(!b)return;const d=b.dataset.psr;const was=d in PSQ;for(const k in PSQ)delete PSQ[k];if(!was)PSQ[d]='';render();const i=document.getElementById('psq-'+d);if(i)i.focus()});
 document.addEventListener('click',e=>{if(!Object.keys(PSQ).length||e.target.closest('.pdsov,[data-psr],#pdlg'))return;for(const k in PSQ)delete PSQ[k];render()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pday]');if(!b)return;const d=b.dataset.pday,box=b.closest('.pday'),hd=box.querySelector('.pdh2'),open=hd.getAttribute('aria-expanded')!=='true';POPEN[d]=open;hd.setAttribute('aria-expanded',open);box.classList.toggle('shut',!open);box.querySelector('.pdbody').hidden=!open;const c=box.querySelector('.plcta');if(c)c.hidden=open});
 function schedule(){const D=[
- ['fri','FRIDAY 25 DECEMBER 2026','Santa/Santy (Red-Green-White)','Christmas Stage'],
- ['sat','SATURDAY 26 DECEMBER 2026','Christmas Props','Main Stage Event'],
- ['sun','SUNDAY 27 DECEMBER 2026','Golden Celebration','Shock Me Girls Screening']];
+ ['fri','ศุกร์ที่ 25 ธันวาคม','Santa/Santy (Red-Green-White)','Christmas Stage'],
+ ['sat','เสาร์ที่ 26 ธันวาคม','Christmas Props','Main Stage Event'],
+ ['sun','อาทิตย์ที่ 27 ธันวาคม','Golden Celebration','Shock Me Girls Screening']];
  const row=(t,e,href)=>`<div class="ev"><span class="evt">${t}</span><span class="evn">${href?`<a href="${href}">${e}</a>`:e}</span></div>`;
  return `<section class="sec"><div class="wrap"><h2 style="margin-bottom:20px">Event Schedule</h2>
  ${D.map(([c,d,th,st])=>`<div class="day ${c} esch"><div class="dh">${d}</div><p class="eth"><span>Theme</span>${th}</p>
  ${row('10:30 – 18:30','Booth Activities','#activities')}${row('19:00 – 19:45',st)}${row('20:00 – 21:00','Christmas Parade <small>(All Member Attend)</small>')}</div>`).join('')}
  <p class="pnote" style="text-align:center;margin-top:22px">* ตารางเวลาอาจมีการเปลี่ยนแปลงตามความเหมาะสม</p></div></section>`}
-function rules(){const R=[['bag','อนุญาตให้นำสัมภาระเข้างานเพียงท่านละ 1 ชิ้น โดยต้องมีขนาด กว้าง+ยาว+สูง ไม่เกิน 90 ซม. และในงานไม่มีจุดรับฝากสัมภาระ'],['phone camera','ไม่อนุญาตให้นำกล้องถ่ายภาพทุกชนิด ยกเว้นโทรศัพท์มือถือ และอุปกรณ์เสริมในการถ่ายภาพทุกชนิดเข้ามาภายในงาน (อนุญาตเฉพาะช่วง Christmas Stage ในวันที่ 25 DEC 26 เท่านั้น)'],['sharp','ห้ามนำของมีคม ไฟแช็ค บุหรี่ไฟฟ้า มีดพับ ใบมีดต่าง ๆ หรือวัตถุอันตรายทุกชนิดเข้าภายในงาน'],['drink','อนุญาตให้นำเครื่องดื่มที่เป็นขวดพลาสติกและมีฝาปิด เครื่องดื่มและอาหารจาก Hachi Cha เข้างานได้เท่านั้น ไม่สามารถนำที่เป็นกล่อง ขวดแก้ว แก้วหรือขวดเก็บอุณหภูมิทุกชนิด หรือกระป๋องเข้างานได้'],['sign','ห้ามนำป้ายไฟ หรือป้ายต่าง ๆ ที่มีขนาดเกิน A4 เข้าภายในงาน เนื่องจากจะเป็นการบดบังทัศนวิสัยของคนรอบข้าง'],['','ห้ามนำแท่งไฟที่มีขนาดความยาวด้ามถึงปลายเกิน 30 ซม. เข้าภายในงาน'],['','หากท่านไม่ปฏิบัติตามกฎต่าง ๆ เจ้าหน้าที่อาจเชิญท่านออกจากงาน โดยจะไม่มีการชดเชยคืนค่าบัตรให้'],['','Digital Event Ticket สามารถใช้ได้เฉพาะในงานนี้เท่านั้น เนื่องจากระยะเวลากิจกรรมมีจำกัด กรุณาบริหารการใช้บัตรกิจกรรมด้วยตัวท่านเอง'],['','การตัดสินของทีมงานถือเป็นที่สิ้นสุด'],['','บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลง แก้ไขรายละเอียดกิจกรรมต่าง ๆ โดยไม่ต้องแจ้งให้ทราบล่วงหน้า']];
+function rules(){const R=[['bag','อนุญาตให้นำสัมภาระเข้างานเพียงท่านละ 1 ชิ้น โดยต้องมีขนาด กว้าง+ยาว+สูง ไม่เกิน 90 ซม. และในงานไม่มีจุดรับฝากสัมภาระ'],['phone camera','ไม่อนุญาตให้นำกล้องถ่ายภาพทุกชนิด ยกเว้นโทรศัพท์มือถือ และอุปกรณ์เสริมในการถ่ายภาพทุกชนิดเข้ามาภายในงาน (อนุญาตเฉพาะช่วง Christmas Stage ในวันศุกร์ที่ 25 ธันวาคม เท่านั้น)'],['sharp','ห้ามนำของมีคม ไฟแช็ค บุหรี่ไฟฟ้า มีดพับ ใบมีดต่าง ๆ หรือวัตถุอันตรายทุกชนิดเข้าภายในงาน'],['drink','อนุญาตให้นำเครื่องดื่มที่เป็นขวดพลาสติกและมีฝาปิด เครื่องดื่มและอาหารจาก Hachi Cha เข้างานได้เท่านั้น ไม่สามารถนำที่เป็นกล่อง ขวดแก้ว แก้วหรือขวดเก็บอุณหภูมิทุกชนิด หรือกระป๋องเข้างานได้'],['sign','ห้ามนำป้ายไฟ หรือป้ายต่าง ๆ ที่มีขนาดเกิน A4 เข้าภายในงาน เนื่องจากจะเป็นการบดบังทัศนวิสัยของคนรอบข้าง'],['','ห้ามนำแท่งไฟที่มีขนาดความยาวด้ามถึงปลายเกิน 30 ซม. เข้าภายในงาน'],['','หากท่านไม่ปฏิบัติตามกฎต่าง ๆ เจ้าหน้าที่อาจเชิญท่านออกจากงาน โดยจะไม่มีการชดเชยคืนค่าบัตรให้'],['','Digital Event Ticket สามารถใช้ได้เฉพาะในงานนี้เท่านั้น เนื่องจากระยะเวลากิจกรรมมีจำกัด กรุณาบริหารการใช้บัตรกิจกรรมด้วยตัวท่านเอง'],['','การตัดสินของทีมงานถือเป็นที่สิ้นสุด'],['','บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลง แก้ไขรายละเอียดกิจกรรมต่าง ๆ โดยไม่ต้องแจ้งให้ทราบล่วงหน้า']];
  const AL={bag:'สัมภาระไม่เกิน 90 ซม.',phone:'ถ่ายภาพด้วยโทรศัพท์มือถือได้',camera:'ห้ามกล้องและอุปกรณ์เสริม',sharp:'ห้ามของมีคม',drink:'ขวดพลาสติกมีฝาปิดได้ ห้ามอาหารและแก้วจากภายนอก',sign:'ห้ามป้ายเกิน A4'};
  return `<section class="sec"><div class="wrap"><h2 style="margin-bottom:20px">กฎระเบียบ</h2>
  <div class="panel rules"><ol>${R.map(([ic,t],i)=>`<li><span class="rn">${i+1}</span><span class="rt">${esc(t)}</span>${ic?`<span class="ri">${ic.split(' ').map(k=>`<img src="img/r-${k}.jpg" alt="${AL[k]}" title="${AL[k]}">`).join('')}</span>`:''}</li>`).join('')}</ol></div>
@@ -807,6 +822,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{M=d.members;SC=d.schedule;MI=Objec
 }
 </script>
 <dialog id="lb" class="lb" aria-label="รายละเอียดกิจกรรม"></dialog>
+<dialog id="ddlg" class="pdlg ddlg" aria-label="สนับสนุนคนทำเว็บ"><div class="ddin"><h3>เลี้ยงชาเขียวคนทำเว็บ 🍵</h3><p>ชาเขียวหมดแก้วแล้วงับ.. 🥺 ถ้าเว็บนี้ช่วยให้ติ่งสบายขึ้นนิดนึง ช่วยเติมกำลังใจให้หน่อยได้ไหมน้า 💕 จะได้มีแรงทำเว็บดี ๆ ต่อไปคับ 😊✨</p><img src="img/donate-qr.jpg" alt="QR PromptPay สำหรับสนับสนุนคนทำเว็บ" width="885" height="1200"><a class="ddsave" href="img/donate-qr.jpg" download="santy-factory-donate-qr.jpg" target="_blank" rel="noopener">บันทึกรูป QR</a><small>บนมือถือ: บันทึกรูปแล้วเปิดแอปธนาคาร เลือกสแกนจากรูปภาพ</small></div><div class="pdact"><button type="button" class="plbtn" id="ddok">ปิด</button></div></dialog>
 <dialog id="rdlg" class="pdlg rdlg" aria-label="รายละเอียดค่าใช้จ่าย"></dialog>
 <dialog id="pdlg" class="pdlg" aria-label="เลือก Booth แต่ละรอบ"></dialog>
 </body>
