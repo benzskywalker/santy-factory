@@ -769,13 +769,12 @@ function pageTitle(h){const S='Santy Factory';
  if(h.startsWith('activity-')){const a=A[h.slice(9)];if(a)return a.n+' | '+S}
  return 'ไม่พบหน้านี้ | '+S}
 const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let SHARE=null;
-function prepShare(){SHARE=null;const a=document.querySelector('[data-share]');if(!a||!MOBILE||!navigator.canShare)return;
- const href=a.getAttribute('href'),fn=a.dataset.share;
- fetch(href).then(r=>r.blob()).then(b=>{const f=new File([b],fn,{type:'image/jpeg'});if(navigator.canShare({files:[f]}))SHARE={href,f}}).catch(()=>{})}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-share]');if(!a)return;
- if(SHARE&&SHARE.href===a.getAttribute('href')){e.preventDefault();navigator.share({files:[SHARE.f]}).catch(()=>{});return}
- if(MOBILE){e.preventDefault();window.open(a.getAttribute('href'),'_blank')}});
+const SHARES={};
+function prepShare(){if(!MOBILE||!navigator.canShare)return;document.querySelectorAll('[data-share]').forEach(a=>{const href=a.getAttribute('href'),fn=a.dataset.share;if(href in SHARES)return;SHARES[href]=null;
+ fetch(href).then(r=>r.blob()).then(b=>{const f=new File([b],fn,{type:b.type||'image/jpeg'});if(navigator.canShare({files:[f]}))SHARES[href]=f}).catch(()=>{delete SHARES[href]})})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-share]');if(!a)return;const href=a.getAttribute('href'),f=SHARES[href];
+ if(f){e.preventDefault();navigator.share({files:[f]}).catch(()=>{});return}
+ if(MOBILE){e.preventDefault();window.open(href,'_blank')}});
 function render(){
  const h=location.hash.slice(1)||'home';let html,key=h;
  document.getElementById('qbtn').hidden=h==='home'||h==='search';
@@ -823,7 +822,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{M=d.members;SC=d.schedule;MI=Objec
 }
 </script>
 <dialog id="lb" class="lb" aria-label="รายละเอียดกิจกรรม"></dialog>
-<dialog id="ddlg" class="pdlg ddlg" aria-label="สนับสนุนคนทำเว็บ"><div class="ddin"><h3>เลี้ยงชาเขียวคนทำเว็บ 🍵</h3><p>ชาเขียวหมดแก้วแล้วงับ.. 🥺 ถ้าเว็บนี้ช่วยให้ติ่งสบายขึ้นนิดนึง ช่วยเติมกำลังใจให้หน่อยได้ไหมน้า 💕 จะได้มีแรงทำเว็บดี ๆ ต่อไปคับ 😊✨</p><img src="img/donate-qr.jpg" alt="QR PromptPay สำหรับสนับสนุนคนทำเว็บ" width="885" height="1200"><a class="ddsave" href="img/donate-qr.jpg" download="santy-factory-donate-qr.jpg" target="_blank" rel="noopener">บันทึกรูป QR</a><small>บนมือถือ: บันทึกรูปแล้วเปิดแอปธนาคาร เลือกสแกนจากรูปภาพ</small></div><div class="pdact"><button type="button" class="plbtn" id="ddok">ปิด</button></div></dialog>
+<dialog id="ddlg" class="pdlg ddlg" aria-label="สนับสนุนคนทำเว็บ"><div class="ddin"><h3>เลี้ยงชาเขียวคนทำเว็บ 🍵</h3><p>ชาเขียวหมดแก้วแล้วงับ.. 🥺 ถ้าเว็บนี้ช่วยให้ติ่งสบายขึ้นนิดนึง ช่วยเติมกำลังใจให้หน่อยได้ไหมน้า 💕 จะได้มีแรงทำเว็บดี ๆ ต่อไปคับ 😊✨</p><img src="img/donate-qr.jpg" alt="QR PromptPay สำหรับสนับสนุนคนทำเว็บ" width="885" height="1200"><a class="ddsave" href="img/donate-qr.jpg" download="santy-factory-donate-qr.jpg" data-share="santy-factory-donate-qr.jpg" target="_blank" rel="noopener">บันทึกรูป QR</a><small>บนมือถือ: บันทึกรูปแล้วเปิดแอปธนาคาร เลือกสแกนจากรูปภาพ</small></div><div class="pdact"><button type="button" class="plbtn" id="ddok">ปิด</button></div></dialog>
 <dialog id="rdlg" class="pdlg rdlg" aria-label="รายละเอียดค่าใช้จ่าย"></dialog>
 <dialog id="pdlg" class="pdlg" aria-label="เลือก Booth แต่ละรอบ"></dialog>
 </body>
