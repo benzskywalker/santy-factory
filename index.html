@@ -198,6 +198,7 @@ li.dd:hover .sub,li.dd:focus-within .sub,li.dd.open .sub{display:flex}
 .ddlg .pdact{justify-content:center}
 .mtc{flex:none}.dnl .mtc{width:17px;height:17px}.ftdon .mtc{width:18px;height:18px}.rcdst{width:44px;height:44px;flex:none}
 .herorow .box{z-index:5}.herorow .plan{z-index:1}
+.acard .art{background-position:center center}.acard>.body{padding-top:8px!important}
 </style>
 <header>
  <div class="lights"></div>
@@ -533,7 +534,7 @@ function hero(){return `<section class="hero"><div class="wrap">
   <svg class="plan-snow" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" stroke="#d6e3ef" stroke-width="1.4" paint-order="stroke"><rect x="5" y="10" width="190" height="6" rx="3"/><circle cx="8.0" cy="10.2" r="6"/><circle cx="16.1" cy="9.7" r="6"/><circle cx="24.2" cy="9.9" r="7.5"/><circle cx="34.3" cy="9.1" r="7.5"/><circle cx="44.5" cy="10.8" r="5.5"/><circle cx="51.9" cy="9.5" r="7"/><circle cx="61.3" cy="9.4" r="6"/><circle cx="69.4" cy="10.1" r="7"/><circle cx="78.9" cy="10.0" r="7.5"/><circle cx="89.0" cy="9.5" r="6"/><circle cx="97.1" cy="10.7" r="6"/><circle cx="105.2" cy="9.8" r="7.5"/><circle cx="115.3" cy="10.3" r="5.5"/><circle cx="122.8" cy="9.3" r="5.5"/><circle cx="130.2" cy="9.1" r="7.5"/><circle cx="140.3" cy="10.6" r="5.5"/><circle cx="147.7" cy="9.9" r="6.5"/><circle cx="156.5" cy="10.4" r="7"/><circle cx="166.0" cy="9.8" r="7"/><circle cx="175.4" cy="9.9" r="7.5"/><circle cx="185.5" cy="10.8" r="6"/><circle cx="193.6" cy="9.1" r="5.5"/><circle cx="44" cy="17.5" r="2.8"/><circle cx="104" cy="17.5" r="2.8"/><circle cx="150" cy="17.5" r="2.8"/></g></svg><svg class="plan-ar" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8c-2 14-10 22-24 25" stroke="#fff" stroke-width="10"/><path d="M14 21l-1 13 13 3" stroke="#fff" stroke-width="10"/><path d="M40 8c-2 14-10 22-24 25" stroke="#ffc94a" stroke-width="5.5"/><path d="M14 21l-1 13 13 3" stroke="#ffc94a" stroke-width="5.5"/></g></svg><div class="plan-tx"><b>วางแผนติ่ง</b><small>วางแผนการซื้อ Ticket<br>ควบคุมค่าใช้จ่ายและสรุป</small></div></a>
  </div>
 </div></section>`}
-function cards(c=''){return `<div class="grid ${c}">${ACT.map(a=>`<a class="acard${a.t===0?' wide':''}" href="#activity-${a.id}" aria-label="${esc(a.n)}"><div class="art" role="img" aria-label="${esc(a.n)}" style="background-image:url(img/p/t-${a.id}.png)"></div><div class="body"><p>${esc(a.s)}</p>${tk(a.t)}</div></a>`).join('')}</div>`}
+function cards(c=''){return `<div class="grid ${c}">${ACT.map(a=>`<a class="acard${a.t===0?' wide':''}" href="#activity-${a.id}" aria-label="${esc(a.n)}"><div class="art" role="img" aria-label="${esc(a.n)}" style="background-image:url(img/p/t-${a.id}.png);aspect-ratio:${ART_AR[a.id]||'4.24/1'}"></div><div class="body"><p>${esc(a.s)}</p>${tk(a.t)}</div></a>`).join('')}</div>`}
 function home(){return hero()+`<section class="sec"><div class="wrap"><h2>Booth Activities</h2><div class="meta"><b>25 – 27 DEC 2026</b><b>MCC Hall · The Mall Lifestore Bangkapi</b></div>${cards()}</div></section>`}
 function activities(){return `<section class="sec"><div class="wrap"><h2>Booth Activities</h2><p class="lead">เลือก Booth เพื่อดูรายละเอียดและตารางเมมเบอร์</p>${cards('g2')}</div></section>`}
 
@@ -568,6 +569,7 @@ function lbHTML(a){return `<button type="button" class="lbx" aria-label="ปิ�
  <a class="lblink" href="#activity-${a.id}">ดูหน้ากิจกรรมนี้ ›</a>`}
 function openLB(id){const d=document.getElementById('lb');d.innerHTML=lbHTML(A[id]);d.querySelector('.lbx').onclick=()=>d.close();d.querySelector('.lblink').onclick=()=>d.close();d.showModal()}
 const AOPEN={};
+const ART_AR={"tap-tap-boom": "760/130", "magic-stamp": "715/140", "merchandise": "695/132", "roll-and-hop": "700/165", "snowball-go": "740/140", "hachi-cha": "695/141", "sprinkle-party": "743/129", "snap-and-smile": "727/128"};
 function activity(id){
  const a=A[id]; if(!a) return notfound();
  const rows=SC.filter(s=>s.a===id);
@@ -657,7 +659,7 @@ function openMember(d,n,only){const P=planLoad(),sel=JSON.parse(JSON.stringify(P
  const draw=()=>{const tk=hits.reduce((t,x)=>t+(FREE[x.a]?0:x.a==='snap-and-smile'?g(x.r,x.a,n+'|6')*6+g(x.r,x.a,n+'|10')*10:g(x.r,x.a,n)*A[x.a].t),0);
   dl.innerHTML=`<div class="pdtop pmtop">${m?`<img class="plph" src="${ph(m)}" alt="">`:''}<div><h3>${esc(n)}</h3><p class="pdhint">${day[2]} · ${hits.length} รอบ · ใส่จำนวนรอบที่อยากเล่น</p></div></div>
   <div class="pdlist">${hits.map(x=>{const a=A[x.a];return `<div class="pbo pmrow"><div class="pmh"><span class="rd" style="background:var(--${d})"><b>ROUND ${x.r}</b><span>${TIMES[x.r-1]}</span></span><b class="pmb">${esc(a.n)}</b><small>${FREE[x.a]?'ค่าใช้จ่ายเท่าไหร่':x.a==='snap-and-smile'?'6 / 10 Tickets':a.t+' Ticket/รอบ'}</small></div>
-   ${FREE[x.a]?costBox(x.a,[n],((sel[x.r]||{})[x.a]||{})[n]?sel[x.r][x.a]:{},x.r,1):x.a==='snap-and-smile'?st(x.r,x.a,n+'|6','6 Tickets')+st(x.r,x.a,n+'|10','10 Tickets'):st(x.r,x.a,n,'จำนวนรอบ')}</div>`}).join('')}</div>
+   ${FREE[x.a]?costBox(x.a,[n],((sel[x.r]||{})[x.a]||{})[n]?sel[x.r][x.a]:{},x.r,1):x.a==='snap-and-smile'?st(x.r,x.a,n+'|6','6 Tickets')+st(x.r,x.a,n+'|10','10 Tickets'):st(x.r,x.a,n,'จำนวน Ticket')}</div>`}).join('')}</div>
   <div class="pdsum">${mTx(tk)}</div>
   <div class="pdact"><button type="button" class="plbtn ghost" id="pdno">ยกเลิก</button><button type="button" class="plbtn" id="pdok">ตกลง</button></div>`;
   const keep=fn=>{const y=dl.querySelector('.pdlist').scrollTop;fn();draw();dl.querySelector('.pdlist').scrollTop=y};
