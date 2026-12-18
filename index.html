@@ -777,7 +777,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-share]');i
  if(MOBILE){e.preventDefault();window.open(href,'_blank')}});
 function render(){
  const h=location.hash.slice(1)||'home';let html,key=h;
- document.getElementById('qbtn').hidden=h==='home'||h==='search';
+ document.getElementById('qbtn').hidden=false;
  if(h==='home')html=home();
  else if(h==='members')html=members();
  else if(h==='activities')html=activities(),key='activity';
