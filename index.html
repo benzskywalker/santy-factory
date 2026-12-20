@@ -199,6 +199,22 @@ li.dd:hover .sub,li.dd:focus-within .sub,li.dd.open .sub{display:flex}
 .mtc{flex:none}.dnl .mtc{width:17px;height:17px}.ftdon .mtc{width:18px;height:18px}.rcdst{width:44px;height:44px;flex:none}
 .herorow .box{z-index:5}.herorow .plan{z-index:1}
 .acard .art{background-position:center center}.acard>.body{padding-top:8px!important}
+.pdtop{position:relative}.pdtop h3,.pdtop .pdhint{padding-right:44px}
+.pdrst{position:absolute;top:14px;right:14px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:2px solid #e9c7b6;border-radius:50%;background:#fff;color:#c41e2e;cursor:pointer;padding:0}
+.pdrst svg{width:18px;height:18px}.pdrst:hover:not(:disabled){background:#c41e2e;color:#fff;border-color:#c41e2e}.pdrst:disabled{opacity:.4;cursor:default}
+.pdcf{position:absolute;top:58px;right:12px;z-index:30;width:210px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:#fff;border:2px solid #f0b8b8;color:#c41e2e;font-weight:700;font-size:13px;line-height:1.35;box-shadow:0 10px 24px rgba(80,20,20,.22)}.pdcf::before{content:'';position:absolute;top:-8px;right:14px;width:12px;height:12px;background:#fff;border-left:2px solid #f0b8b8;border-top:2px solid #f0b8b8;transform:rotate(45deg)}
+.pdcf span{flex:1 1 100%}.pdcfno{margin-left:auto}.pdcf button{border-radius:999px;padding:5px 14px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.pdcfno{border:2px solid #c41e2e;background:#fff;color:#c41e2e}.pdcfok{border:2px solid #c41e2e;background:#c41e2e;color:#fff}
+.filters.fsrch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsbox{flex:1;display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border-radius:23px;background:var(--pink);color:var(--rt);min-width:0}
+.fsbox svg{width:20px;height:20px;flex:none}.fsbox input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:16px;font-weight:600;color:var(--cink)}
+.fsbox input::placeholder{font-weight:500;color:#a38a80}.fsbox input::-webkit-search-cancel-button{display:none}
+.fsbox:focus-within{box-shadow:0 0 0 3px rgba(196,30,46,.25)}
+.fsclr{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--pink);color:var(--rt);font-size:16px;font-weight:700;cursor:pointer}
+.fswarn{flex:1 1 100%;margin:2px 6px 0;font-size:13px;font-weight:700;color:#c41e2e}
+.chip.hit .chadd{color:#c41e2e!important}
+.chav{position:relative;flex:none;display:inline-flex}
+.chb{position:absolute;top:-5px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d42a38;color:#fff;border:2px solid #fff;font-size:11px;font-weight:800;line-height:16px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 </style>
 <header>
  <div class="lights"></div>
@@ -517,7 +533,7 @@ const DAYS=[['fri','ศุกร์ที่ 25 ธันวาคม','ศุ�
 const TIMES=['10:30-11:30','11:30-12:30','12:30-13:30','13:30-14:30','14:30-15:30','15:30-16:30','16:30-17:30','17:30-18:30'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=Object.fromEntries(ACT.map(a=>[a.id,a]));
-let M=[],SC=[],MI={},lastQ='',memTab='all',flt={g:'all',m:'all'};
+let M=[],SC=[],MI={},lastQ='',memTab='all',flt={q:''};
 const app=document.getElementById('app'),nav=document.getElementById('nav'),burger=document.getElementById('burger');
 const pretty=n=>n.charAt(0)+n.slice(1).toLowerCase();
 const tk=t=>t===0?'':`<span class="tk" aria-label="${t} ticket${t===1?'':'s'}"><i>★</i><b>${t}<small>TICKET${t===1?'':'S'}</small></b></span>`;
@@ -574,17 +590,16 @@ function activity(id){
  const a=A[id]; if(!a) return notfound();
  const rows=SC.filter(s=>s.a===id);
  const inAct=[...new Set(rows.flatMap(s=>s.m))].map(n=>M.find(m=>m.name===n)).filter(Boolean);
- const names=inAct.filter(m=>flt.g==='all'||m.group===flt.g).sort((x,y)=>x.name.localeCompare(y.name));
- if(flt.m!=='all'&&!names.some(m=>m.name===flt.m)) flt.m='all';
- const show=n=>{const m=M.find(x=>x.name===n);return m&&(flt.g==='all'||m.group===flt.g)&&(flt.m==='all'||n===flt.m)};
- let cnt=0;
- const days=DAYS.map(([d,l])=>{const rs=rows.filter(s=>s.d===d).sort((x,y)=>x.r-y.r).map(s=>{const ms=s.m.filter(show).sort();cnt+=ms.length;return ms.length?`<div class="rc"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div>${ms.map(n=>{const m=M.find(x=>x.name===n);return `<div class="chip ${flt.m===n?'hit':''}"><img src="${ph(m)}" alt="" loading="lazy"><span class="chn">${esc(n)}</span><button type="button" class="chadd" data-one="${d}|${s.r}|${id}|${esc(n)}" aria-label="เพิ่ม Ticket ${esc(n)} ROUND ${s.r}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></div>`}).join('')}</div>`:''}).join('');const op=AOPEN[d]!==false;return rs?`<div class="day ${d}${op?'':' shut'}"><button type="button" class="dh adh" data-aday="${d}" aria-expanded="${op}">${l}<svg class="pdar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rounds"${op?'':' hidden'}>${rs}</div></div>`:''}).join('');
+ const q=(flt.q||'').trim().toLowerCase(),bad=/[^a-z0-9 .'\-]/.test(q);
+ const show=n=>{const m=M.find(x=>x.name===n);return m&&(!q||bad||n.toLowerCase().includes(q))};
+ let cnt=0;const PL=planLoad();
+ const bdg=(d,r,n)=>{const o=((PL[d]||{})[r]||{})[id];if(!o)return '';if(FREE[id])return freeOK(o)&&o[n]?'<span class="chb" aria-label="วางแผนไว้แล้ว">✓</span>':'';let t=0;for(const k in o){if(k===n||k.startsWith(n+'|'))t+=per(id,k)*(+o[k]||0)}return t?`<span class="chb" aria-label="วางแผนไว้ ${t} Ticket">${t}</span>`:''};
+ const days=DAYS.map(([d,l])=>{const rs=rows.filter(s=>s.d===d).sort((x,y)=>x.r-y.r).map(s=>{const ms=s.m.filter(show).sort();cnt+=ms.length;return ms.length?`<div class="rc"><div class="rd"><b>ROUND ${s.r}</b><span>${TIMES[s.r-1]}</span></div>${ms.map(n=>{const m=M.find(x=>x.name===n);return `<div class="chip ${q&&n.toLowerCase()===q?'hit':''}"><span class="chav"><img src="${ph(m)}" alt="" loading="lazy">${bdg(d,s.r,n)}</span><span class="chn">${esc(n)}</span><button type="button" class="chadd" data-one="${d}|${s.r}|${id}|${esc(n)}" aria-label="เพิ่ม Ticket ${esc(n)} ROUND ${s.r}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></div>`}).join('')}</div>`:''}).join('');const op=AOPEN[d]!==false;return rs?`<div class="day ${d}${op?'':' shut'}"><button type="button" class="dh adh" data-aday="${d}" aria-expanded="${op}">${l}<svg class="pdar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rounds"${op?'':' hidden'}>${rs}</div></div>`:''}).join('');
  return `<section class="sec"><div class="wrap"><div class="crumb">${HOME} › <a href="#activities">Booth</a> › ${esc(a.n)}</div><h2>${esc(a.n)}</h2><p class="lead">${esc(a.s)}</p>
  <div class="info${a.rw.length?'':' one'}"><div class="panel"><div class="howhd"><h3>${a.t?'วิธีร่วมกิจกรรม':'รายละเอียดกิจกรรม'}</h3>${tk(a.t)}</div><ul>${a.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>${a.note?`<div class="note">${esc(a.note)}</div>`:''}</div>
  ${a.rw.length?`<div class="panel"><h3>สิ่งที่จะได้รับ</h3><dl class="rw">${a.rw.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${a.t&&a.id!=='snap-and-smile'?'<p class="pnote">* Photo ที่ได้รับ คละ 1 ใบ จาก 58 แบบ</p>':''}</div>`:''}</div>
- <div class="filters"><select id="fg" aria-label="วง"><option value="all">BNK48 &amp; CGM48</option><option value="BNK48">BNK48</option><option value="CGM48">CGM48</option></select>
- <select id="fm" aria-label="ชื่อ Member"><option value="all">Member ทั้งหมด</option>${names.map(m=>`<option value="${m.name}">${esc(m.name)}</option>`).join('')}</select></div>
- ${days||'<div class="empty">ไม่มีรายชื่อตามตัวกรองนี้</div>'}</div></section>`}
+ <div class="filters fsrch"><label class="fsbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="fq" type="search" autocomplete="off" placeholder="ค้นหาชื่อ Member ภาษาอังกฤษ" aria-label="ค้นหาชื่อ Member ใน Booth นี้" value="${esc(flt.q||'')}"></label>${flt.q?'<button type="button" class="fsclr" id="fqc" aria-label="ล้างคำค้นหา">✕</button>':''}${bad?'<p class="fswarn">พิมพ์เป็นภาษาอังกฤษนะจ๊ะ</p>':''}</div>
+ ${days||'<div class="empty">ไม่พบชื่อนี้ใน Booth นี้</div>'}</div></section>`}
 
 // ---- วางแผนติ่ง (planner) — saved in this browser only ----
 // P[day][round] = { boothId: { key: qty } }  key = member name (snap: "NAME|6" / "NAME|10"); free booths: qty 1 = selected
@@ -688,7 +703,7 @@ function plan(){const P=planLoad();let all=0,allC=0;const anyPlan=Object.values(
   return `<div class="day ${d} pday${op?'':' shut'}"><div class="dh pdhd"><button type="button" class="pdh2" data-pday="${d}" aria-expanded="${op}" aria-controls="pd-${d}"><span class="pdtt"><span class="pdtr">${full}<svg class="pdar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${hasDay?`<small class="pdtot"><b>${sub}</b> Ticket · ${baht(sub*PRICE+subC)}</small>`:''}</span></button>
    <button type="button" class="pdsr" data-psr="${d}" aria-label="${d in PSQ?'ปิดการค้นหา':'ค้นหาเมมเบอร์ในวันนี้'}" aria-expanded="${d in PSQ}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">${d in PSQ?'<path d="M6 6l12 12M18 6L6 18"/>':'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'}</svg></button></div>
    ${d in PSQ?`<div class="pdsov"><div class="srch"><form data-psf="${d}" role="search"><input id="psq-${d}" type="search" autocomplete="off" placeholder="ชื่อ Member ภาษาอังกฤษ" aria-label="ค้นหาเมมเบอร์ ${full}" value="${esc(q)}"><button>ค้นหา</button></form><div class="sug" id="psg-${d}"></div></div><p class="psno" id="psr-${d}" role="status"></p></div>`:''}
-   <div id="pd-${d}" class="pdbody"${op?'':' hidden'}>${rows}</div>${hasDay?'':`<button type="button" class="plcta" data-pday="${d}"${op?' hidden':''}>เลือกวางแผนติ่งของวันนี้<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>`}</div>`}).join('');
+   <div id="pd-${d}" class="pdbody"${op?'':' hidden'}>${rows}</div>${`<button type="button" class="plcta" data-pday="${d}"${op?' hidden':''}>เลือกวางแผนติ่งของวันนี้<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>`}</div>`}).join('');
  return `<section class="sec"><div class="wrap"><h2 style="margin-bottom:6px">วางแผนติ่ง</h2><p class="lead" style="text-align:center">วางแผนการซื้อ Ticket หรือสรุปค่าใช้จ่ายที่ใช้ในงานนี้</p>
  ${days}
  ${anyPlan?`<div class="pltotal"><div><img class="ptst" src="img/st-ticket.svg" alt="" aria-hidden="true"><b aria-label="${all} Ticket${all===1?'':'s'}">${all}</b></div><div><img class="ptst" src="img/st-money.svg" alt="" aria-hidden="true"><span class="ptm"><b>${baht(all*PRICE+allC)}</b><button type="button" class="rclink" data-rcpt aria-haspopup="dialog">รายละเอียด</button></span></div></div>
@@ -697,7 +712,7 @@ function costBox(a,ms,o,r,fixed){o=o||{};const ra=r?` data-r="${r}"`:'',cur=ms.f
  if(fixed)return `<div class="pfrow pfrow2"><input class="pfitem" type="text"${ra} data-a="${a}" value="${esc(o.item||'')}" maxlength="80" placeholder="กรอกสินค้าที่ได้รับ" aria-label="สินค้าที่ได้รับ ${esc(A[a].n)}"><span class="pfin"><b>฿</b><input type="text" inputmode="numeric" pattern="[0-9]*"${ra} data-a="${a}" value="${o.cost||''}" placeholder="กรอกจำนวนเงิน" aria-label="จำนวนเงิน ${esc(A[a].n)} (บาท)"></span></div><p class="pfwarn"${ra} data-a="${a}"${(o.cost||o.item)&&!(o.cost&&o.item)?'':' hidden'}>กรอกให้ครบทุกช่องก่อน ถึงจะแสดงในแผน</p>`;
  return `<div class="pfrow"><span class="pfsel"><select${ra} data-a="${a}" aria-label="เลือกเมมเบอร์ ${esc(A[a].n)}"><option value="">เลือกเมมเบอร์</option>${ms.map(n=>`<option value="${esc(n)}"${n===cur?' selected':''}>${esc(n)}</option>`).join('')}</select></span><span class="pfin"><b>฿</b><input type="text" inputmode="numeric" pattern="[0-9]*"${ra} data-a="${a}" value="${o.cost||''}" placeholder="กรอกจำนวนเงิน" aria-label="จำนวนเงิน ${esc(A[a].n)} (บาท)"></span></div><input class="pfitem" type="text"${ra} data-a="${a}" value="${esc(o.item||'')}" maxlength="80" placeholder="กรอกสินค้าที่ได้รับ" aria-label="สินค้าที่ได้รับ ${esc(A[a].n)}"><p class="pfwarn"${ra} data-a="${a}"${freePart(o)?'':' hidden'}>กรอกให้ครบทุกช่องก่อน ถึงจะแสดงในแผน</p>`}
 const freeSet=(o,a,k,q)=>{const x=Object.assign({},o[a]||{});if(k==='item'?q:q>0)x[k]=q;else delete x[k];if(Object.keys(x).length)o[a]=x;else delete o[a]};
-function openPlan(d,r){const P=planLoad(),v=JSON.parse(JSON.stringify((P[d]||{})[r]||{}));const dl=document.getElementById('pdlg');
+function openPlan(d,r){let RST=false;const P=planLoad(),v=JSON.parse(JSON.stringify((P[d]||{})[r]||{}));const dl=document.getElementById('pdlg');
  const day=DAYS.find(x=>x[0]===d),OPEN=new Set(Object.keys(v).filter(a=>rHas({[a]:v[a]})));
  const cnt=a=>FREE[a]?0:Object.values(v[a]||{}).reduce((x,q)=>x+(q>0?q:0),0);
  const sumTx=()=>{const tk=rTk(v),c=rCost(v);return `รอบนี้ใช้ <b>${tk}</b> Ticket · ${baht(tk*PRICE+c)}${c?`<small>รวมค่าใช้จ่าย HACHI CHA / Merchandise ${baht(c)}</small>`:''}`};
@@ -705,7 +720,7 @@ function openPlan(d,r){const P=planLoad(),v=JSON.parse(JSON.stringify((P[d]||{})
  const body=a=>{const s=slot(d,r,a.id);if(FREE[a.id])return costBox(a.id,s.m,v[a.id]);
   if(a.id==='snap-and-smile')return s.m.map(n=>`<div class="psm"><b>${esc(n)}</b>${step(a.id,n+'|6','6 Tickets')}${step(a.id,n+'|10','10 Tickets')}</div>`).join('');
   return s.m.map(n=>step(a.id,n,esc(n))).join('')};
- const draw=()=>{const tk=rTk(v);dl.innerHTML=`<div class="pdtop"><h3>${day[2]} · ROUND ${r} <span>${TIMES[r-1]}</span></h3><p class="pdhint">เลือกได้หลาย Booth · ใส่จำนวนรอบที่อยากเล่นกับเมมเบอร์แต่ละคน</p></div>
+ const draw=()=>{const tk=rTk(v);dl.innerHTML=`<div class="pdtop">${Object.keys(v).length?`<button type="button" class="pdrst" id="pdrst" aria-label="รีเซ็ตทั้งหมดของรอบนี้" title="รีเซ็ตทั้งหมด"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg></button>`:''}<h3>${day[2]} · ROUND ${r} <span>${TIMES[r-1]}</span></h3><p class="pdhint">เลือกได้หลาย Booth · ใส่จำนวนรอบที่อยากเล่นกับเมมเบอร์แต่ละคน</p>${RST?`<div class="pdcf" role="alertdialog" aria-label="ยืนยันรีเซ็ต"><span>รีเซ็ตทุกอย่างของรอบนี้ใช่ไหม?</span><button type="button" class="pdcfno" id="pdcfno">ไม่ใช่</button><button type="button" class="pdcfok" id="pdcfok">รีเซ็ต</button></div>`:''}</div>
   <div class="pdlist">${ACT.filter(a=>slot(d,r,a.id)).map(a=>{const op=OPEN.has(a.id),c=cnt(a.id);return `<div class="pbo${op?' open':''}"><button type="button" class="pmct" data-t="${a.id}" aria-expanded="${op}"><span class="pmci" aria-hidden="true">${op?'−':'+'}</span>${esc(a.n)}${c?` <em>(${c})</em>`:''}${FREE[a.id]&&freeOK(v[a.id])?` <em>(${baht(+v[a.id].cost)})</em>`:''}<small>${FREE[a.id]?'ค่าใช้จ่ายเท่าไหร่':a.id==='snap-and-smile'?'6 / 10 Tickets':a.t+' Ticket/รอบ'}</small></button>${op?`<div class="pbb">${body(a)}</div>`:''}</div>`}).join('')}</div>
   <div class="pdsum">${sumTx()}</div>
   <div class="pdact"><button type="button" class="plbtn ghost" id="pdno">ยกเลิก</button><button type="button" class="plbtn" id="pdok">ตกลง</button></div>`;
@@ -718,6 +733,8 @@ function openPlan(d,r){const P=planLoad(),v=JSON.parse(JSON.stringify((P[d]||{})
   dl.querySelectorAll('.pfitem').forEach(c=>c.oninput=()=>{freeSet(v,c.dataset.a,'item',c.value.trim());fr(c.dataset.a)});
   dl.querySelectorAll('.pfin input').forEach(c=>c.oninput=()=>{const a=c.dataset.a,n=Math.max(0,Math.floor(+c.value.replace(/[^0-9]/g,'')||0));freeSet(v,a,'cost',n);fr(a)});
   dl.querySelector('#pdno').onclick=()=>dl.close();
+  if(dl.querySelector('#pdrst'))dl.querySelector('#pdrst').onclick=()=>{RST=true;keep(()=>{});dl.querySelector('#pdcfno').focus()};
+  if(RST){dl.querySelector('#pdcfno').onclick=()=>{RST=false;keep(()=>{});dl.querySelector('#pdrst')?.focus()};dl.querySelector('#pdcfok').onclick=()=>{RST=false;for(const k in v)delete v[k];OPEN.clear();draw();dl.querySelector('.pdlist').scrollTop=0}}
   dl.querySelector('#pdok').onclick=()=>{for(const f in FREE)if(v[f]&&!freeOK(v[f]))delete v[f];const P2=planLoad();P2[d]=P2[d]||{};if(Object.keys(v).length)P2[d][r]=v;else delete P2[d][r];if(!Object.keys(P2[d]).length)delete P2[d];planSave(P2);dl.close();render()}};
  draw();dl.showModal();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)openPlan(b.dataset.plan,+b.dataset.r)});
@@ -801,14 +818,15 @@ function render(){
  document.querySelectorAll('.pday').forEach(x=>{const h=x.querySelector('.pdhd');if(h)x.style.setProperty('--pdh',h.offsetHeight+6+'px')});
  const dot=app.querySelector('.dots');if(dot){const fit=()=>{const b=dot.parentElement,r=dot.firstElementChild;const w=Math.max(0,b.clientWidth-18),h=Math.max(0,b.clientHeight-18);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',Math.min(w,h)/2)};fit();if(window.dotRO)dotRO.disconnect();window.dotRO=new ResizeObserver(fit);dotRO.observe(dot.parentElement)}
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{memTab=b.dataset.tab;try{localStorage.setItem('sf-tab',memTab)}catch(e){}render()});
- const fg=document.getElementById('fg'),fm=document.getElementById('fm');
- if(fg){fg.value=flt.g;fm.value=flt.m;fg.onchange=()=>{flt.g=fg.value;keep()};fm.onchange=()=>{flt.m=fm.value;keep()}}
+ const fq=document.getElementById('fq');
+ if(fq){fq.oninput=()=>{const pos=fq.selectionStart;flt.q=fq.value;keep();const n=document.getElementById('fq');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+  const c=document.getElementById('fqc');if(c)c.onclick=()=>{flt.q='';keep();document.getElementById('fq').focus()}}
 }
 function keep(){const y=scrollY;render();scrollTo(0,y)}
 let prev='';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)openLB(b.dataset.lb);const d=document.getElementById('lb');if(e.target===d)d.close()});
 
-addEventListener('hashchange',()=>{const h=location.hash;if(h.startsWith('#activity-')&&h!==prev)flt={g:'all',m:'all'};prev=h;render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{const h=location.hash;if(h.startsWith('#activity-')&&h!==prev)flt={q:''};prev=h;render();scrollTo(0,0)});
 burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);qs.classList.remove('open');qbtn.setAttribute('aria-expanded','false')};
 const qs=document.getElementById('qs'),qbtn=document.getElementById('qbtn');
 qbtn.onclick=()=>{const o=qs.classList.toggle('open');qbtn.setAttribute('aria-expanded',o);nav.classList.remove('open');burger.setAttribute('aria-expanded','false');if(o)document.getElementById('qq').focus()};
