@@ -300,6 +300,8 @@ li.dd:hover .sub,li.dd:focus-within .sub,li.dd.open .sub{display:flex}
 @media(max-width:420px){.pdbrk{flex-direction:column;align-items:center}.pdbrk span+span::before{content:none}}
 dialog:focus,dialog:focus-visible{outline:none}
 .rcmb{white-space:nowrap}.rci:has(.rcmb){grid-template-columns:1fr auto auto}
+.rcact{gap:12px}.rcact .plbtn{flex:1;max-width:220px}.rcst{margin:0;text-align:center;font-size:13px;color:#fff;opacity:.85;min-height:0}.rcst:empty{display:none}.rcurl{margin:14px 0 0;text-align:center;font-size:13px;font-weight:700;color:#b3262f;letter-spacing:.02em}
+.rcshot,.rcshot *{font-variant-numeric:normal!important;letter-spacing:0!important}.rcshot .rcrd{background:none;color:#b3262f;padding:0;font-size:12px;letter-spacing:.3px!important}.rcshot .rcr{align-items:center}
 </style>
 <header>
  <div class="lights"></div>
@@ -767,8 +769,26 @@ function openReceipt(){const P=planLoad(),dl=document.getElementById('rdlg');con
  <div class="rcbody">${days||'<p class="rcempty">ยังไม่มีแผน</p>'}</div>
  <div class="rctot"><div><span>จำนวน Ticket ทั้งหมด</span><b>${tot}</b></div><div><span>ราคาต่อ Ticket</span><b>฿${PRICE}</b></div><div><span>ค่า Ticket (${tot} × ${PRICE})</span><b>${baht(tot*PRICE)}</b></div>${totC?`<div><span>ค่าใช้จ่าย HACHI CHA / Merchandise</span><b>${baht(totC)}</b></div>`:''}<div class="grand"><span>ยอดรวม</span><b>${baht(tot*PRICE+totC)}</b></div></div>
  <p class="rcthx"><small>* ราคาประมาณการจากแผนในเครื่องนี้เท่านั้น</small></p><button type="button" class="rcdon" data-donate><img class="rcdst" src="img/st-matcha.svg" alt="" aria-hidden="true"><span><b>แผนนี้ช่วยได้ไหม?</b><small>สนับสนุนคนทำเว็บ เลี้ยงชาเขียวสักแก้ว (ไม่ใช่ค่าใช้จ่ายในงาน)</small></span></button></div></div>
- <div class="pdact"><button type="button" class="plbtn" id="rcok">ปิด</button></div>`;
- dl.querySelector('#rcok').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};dl.showModal();dl.querySelector('.rcscroll').scrollTop=0}
+ <div class="pdact rcact"><button type="button" class="plbtn ghost" id="rcok">ปิด</button><button type="button" class="plbtn" id="rcsave"${days?'':' disabled'}>บันทึกรูป</button></div><p class="rcst" role="status"></p>`;
+ dl.querySelector('#rcok').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};dl.showModal();dl.querySelector('.rcscroll').scrollTop=0;
+ rcPrep(dl,days)}
+const RCMOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let H2C=null;const loadH2C=()=>H2C||(H2C=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='lib/html2canvas.min.js';sc.onload=ok;sc.onerror=()=>{H2C=null;no()};document.head.appendChild(sc)}));
+async function rcShot(dl){await loadH2C();const src=dl.querySelector('.rcpaper'),w=document.createElement('div');w.className='rcshot';w.style.cssText='position:fixed;left:-10000px;top:0;width:430px;pointer-events:none';
+ const c=src.cloneNode(true);c.querySelectorAll('.rcdon').forEach(x=>x.remove());c.style.webkitMask='none';c.style.mask='none';const ft=document.createElement('p');ft.className='rcurl';ft.textContent='santy\u2011factory.vercel.app';c.querySelectorAll('.rcr span:not(.rcrd)').forEach(x=>x.textContent=x.textContent.replace(/-/g,'\u2013'));c.appendChild(ft);w.appendChild(c);document.body.appendChild(w);
+ try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;await Promise.all([...c.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const cv=await html2canvas(c,{scale:Math.min(3,Math.max(2,devicePixelRatio||2)),backgroundColor:'#fffdf7',logging:false,useCORS:true});
+  const b=await new Promise(r=>cv.toBlob(r,'image/png'));return b}finally{w.remove()}}
+function rcPrep(dl,has){const bt=dl.querySelector('#rcsave'),st=dl.querySelector('.rcst');if(!bt||!has)return;const fn='Santy-Factory-แผนของฉัน.png';let blob=null,file=null,err=false;
+ const ready=rcShot(dl).then(b=>{blob=b;try{const f=new File([b],fn,{type:'image/png'});if(RCMOB&&navigator.canShare&&navigator.canShare({files:[f]}))file=f}catch(e){}}).catch(()=>{err=true});
+ bt.onclick=async()=>{st.textContent='';
+  if(file){navigator.share({files:[file]}).catch(()=>{});return}
+  if(!blob&&!err){bt.disabled=true;st.textContent='กำลังเตรียมรูป…';await ready;bt.disabled=false;st.textContent=''}
+  if(err||!blob){st.textContent='สร้างรูปไม่สำเร็จ ลองใหม่อีกครั้ง';return}
+  if(file){navigator.share({files:[file]}).catch(()=>{});return}
+  if(window.__dl){window.__dl.save({filename:fn,data:blob}).catch(e=>{if(!(e&&e.code==='declined'))st.textContent='บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'});return}
+  const u=URL.createObjectURL(blob);if(RCMOB){window.open(u,'_blank');st.textContent='แตะค้างที่รูปแล้วเลือก "บันทึกรูปภาพ"';return}
+  const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-rcpt]'))openReceipt()});
 function openProducts(){const dl=document.getElementById('prdlg');
  dl.innerHTML=`<div class="pdtop"><button type="button" class="pdrst prx" id="prok" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>สินค้า Merchandise</h3><p class="pdhint">จำหน่ายเวลา 10:00 – 19:00 น. · ราคาต่อชิ้น</p></div>
