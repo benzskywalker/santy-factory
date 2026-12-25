@@ -302,6 +302,7 @@ dialog:focus,dialog:focus-visible{outline:none}
 .rcmb{white-space:nowrap}.rci:has(.rcmb){grid-template-columns:1fr auto auto}
 .rcact{gap:12px}.rcact .plbtn{flex:1;max-width:220px}.rcst{margin:0;text-align:center;font-size:13px;color:#fff;opacity:.85;min-height:0}.rcst:empty{display:none}.rcurl{margin:14px 0 0;text-align:center;font-size:13px;font-weight:700;color:#b3262f;letter-spacing:.02em}
 .rcshot,.rcshot *{font-variant-numeric:normal!important;letter-spacing:0!important}.rcshot .rcrd{background:none;color:#b3262f;padding:0;font-size:12px;letter-spacing:.3px!important}.rcshot .rcr{align-items:center}
+#rdlg .rcact #rcok{background:#fffdf7;color:var(--rt);box-shadow:inset 0 0 0 2px currentColor,0 4px 0 rgba(0,0,0,.18)}
 </style>
 <header>
  <div class="lights"></div>
@@ -774,11 +775,16 @@ function openReceipt(){const P=planLoad(),dl=document.getElementById('rdlg');con
  rcPrep(dl,days)}
 const RCMOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let H2C=null;const loadH2C=()=>H2C||(H2C=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='lib/html2canvas.min.js';sc.onload=ok;sc.onerror=()=>{H2C=null;no()};document.head.appendChild(sc)}));
+function rcScallop(cv){const k=cv.width/430,r=7*k,gap=18*k,m=28*k,W=cv.width+m*2,H=cv.height+m*2;
+ const p=document.createElement('canvas');p.width=cv.width;p.height=cv.height;const x=p.getContext('2d');x.drawImage(cv,0,0);x.globalCompositeOperation='destination-out';
+ const n=Math.round(cv.width/gap),st=cv.width/n;for(let i=0;i<=n;i++){const cx=i*st;for(const cy of [0,cv.height]){x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()}}
+ const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#15263d');bg.addColorStop(1,'#0e1b2c');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=24*k;g.shadowOffsetY=10*k;g.drawImage(p,m,m);g.restore();return o}
 async function rcShot(dl){await loadH2C();const src=dl.querySelector('.rcpaper'),w=document.createElement('div');w.className='rcshot';w.style.cssText='position:fixed;left:-10000px;top:0;width:430px;pointer-events:none';
- const c=src.cloneNode(true);c.querySelectorAll('.rcdon').forEach(x=>x.remove());c.style.webkitMask='none';c.style.mask='none';const ft=document.createElement('p');ft.className='rcurl';ft.textContent='santy\u2011factory.vercel.app';c.querySelectorAll('.rcr span:not(.rcrd)').forEach(x=>x.textContent=x.textContent.replace(/-/g,'\u2013'));c.appendChild(ft);w.appendChild(c);document.body.appendChild(w);
+ const c=src.cloneNode(true);c.querySelectorAll('.rcdon').forEach(x=>x.remove());c.style.webkitMask='none';c.style.mask='none';c.style.paddingTop='34px';c.style.paddingBottom='30px';const ft=document.createElement('p');ft.className='rcurl';ft.textContent='santy\u2011factory.vercel.app';c.querySelectorAll('.rcr span:not(.rcrd)').forEach(x=>x.textContent=x.textContent.replace(/-/g,'\u2013'));c.appendChild(ft);w.appendChild(c);document.body.appendChild(w);
  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;await Promise.all([...c.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
   const cv=await html2canvas(c,{scale:Math.min(3,Math.max(2,devicePixelRatio||2)),backgroundColor:'#fffdf7',logging:false,useCORS:true});
-  const b=await new Promise(r=>cv.toBlob(r,'image/png'));return b}finally{w.remove()}}
+  const out=rcScallop(cv);const b=await new Promise(r=>out.toBlob(r,'image/png'));return b}finally{w.remove()}}
 function rcPrep(dl,has){const bt=dl.querySelector('#rcsave'),st=dl.querySelector('.rcst');if(!bt||!has)return;const fn='Santy-Factory-แผนของฉัน.png';let blob=null,file=null,err=false;
  const ready=rcShot(dl).then(b=>{blob=b;try{const f=new File([b],fn,{type:'image/png'});if(RCMOB&&navigator.canShare&&navigator.canShare({files:[f]}))file=f}catch(e){}}).catch(()=>{err=true});
  bt.onclick=async()=>{st.textContent='';
